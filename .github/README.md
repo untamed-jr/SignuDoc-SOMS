@@ -107,5 +107,5 @@ SignuDoc is not legal advice; whether an e-signature is enough for a given docum
 
 ## Maintainers
 
-- [@untamed-jr](https://github.com/untamed-jr) — Sherman Oaks Medical Supplies (Developer)
-- Set up with [Claude Code](https://claude.com/claude-code)
+- [@untamed-jr](https://github.com/untamed-jr): Developer. Deployment, infrastructure (Vercel, Neon, Resend, Cloudflare DNS), configuration and documentation.
+- Built with [Claude Code](https://claude.com/claude-code)
