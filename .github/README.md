@@ -115,6 +115,14 @@ In **Settings**, then **Actions**, then **General**: **Allow all actions and reu
 
 Our version numbers drop a third digit that is 0: `v1.0`, `v1.1`, `v2.0`, but `v1.1.1` and `v1.4.555`. Our version moves at the same level as SignuDoc's: a SignuDoc patch (`0.9.4` → `0.9.5`) bumps our last number (`v1.0` → `v1.0.1`), a SignuDoc minor release (`0.9.x` → `0.10.0`) bumps our middle number (`v1.0.1` → `v1.1`), and a SignuDoc major release bumps our first number. SignuDoc's own versions keep their three-digit format and appear only in the brackets. Release notes are kept in `.github/releases/v<our version>.md`.
 
+**When you publish a release**, update all of these together:
+
+1. Write the notes as raw Markdown (bold with `**`, lists with `-`) in `.github/releases/v<our version>.md`, so they can be pasted into GitHub as is.
+2. Bump the **release badge** at the top of this README to the new version and link it to the new tag.
+3. If SignuDoc's version changed: bump the **SignuDoc badge** and the version in the **How it's built** table.
+4. Point the **examples in the table above** at the new release.
+5. Commit to `main`, then on GitHub create the tag on `main` with the title format above and paste the notes file.
+
 ## Help
 
 - **Using the site:** the support address shown on every signing page.
