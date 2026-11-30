@@ -26,7 +26,7 @@ When in doubt, ask the administrator before sending.
 | ------------------- | --------------------------------------------------------------------- |
 | The site            | `https://signudoc-soms.vercel.app` (Vercel project `signudoc-soms`)  |
 | Vercel team         | Sherman Oaks Medical Supplies                                         |
-| Code                | this repository; every push to the default branch deploys            |
+| Code                | this repository; every push to `main` deploys to production          |
 | Upstream project    | <https://github.com/NYLLON-SOFTWARE/SignuDoc>                         |
 | Verify a signed PDF | `<site>/verify`                                                       |
 
