@@ -103,3 +103,9 @@ Our version numbers drop a third digit that is 0: `v1.0`, `v2.0`, `v1.1`, `v2.1`
 - SignuDoc bugs: [upstream issues](https://github.com/NYLLON-SOFTWARE/SignuDoc/issues).
 
 SignuDoc is not legal advice; whether an e-signature is enough for a given document depends on the document. SignuDoc is © Nyllon Software, [MIT licensed](../LICENSE), and is not affiliated with DocuSign.
+
+
+## Maintainers
+
+- [@untamed-jr](https://github.com/untamed-jr) — Sherman Oaks Medical Supplies (Developer)
+- Set up with [Claude Code](https://claude.com/claude-code)
