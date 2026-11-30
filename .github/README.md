@@ -77,7 +77,11 @@ Documents you send every week: open a finished envelope and choose **Save as tem
 
 ## Keeping it up to date
 
-The **Update SignuDoc** GitHub Actions workflow runs every Monday, merges the newest SignuDoc release on a branch, and opens a pull request. Vercel builds a preview; merge the pull request to go live. Because this repository keeps SignuDoc's history and our only change is this README (in `.github/`), updates merge cleanly. For the pull request to open itself, enable *Settings, Actions, General, Allow GitHub Actions to create and approve pull requests* in this repository.
+The **Update SignuDoc** GitHub Actions workflow runs every Monday, merges the newest SignuDoc release on a branch, and opens a pull request. Vercel builds a preview; merge the pull request to go live. Because this repository keeps SignuDoc's history and our only change is this README (in `.github/`), updates merge cleanly.
+
+This needs GitHub Actions turned on for this repository (done once, already set): *Settings, Actions, General*, then **Allow all actions and reusable workflows**, and under *Workflow permissions* **Read and write permissions** with **Allow GitHub Actions to create and approve pull requests** ticked. If SignuDoc's "Open the update workflow" button gives a 404, check these first.
+
+To take an update: open the pull request the workflow made, check the Vercel **Preview** link, then **Merge pull request**. Vercel deploys it and applies any database changes. To check for an update right away: *Actions, Update SignuDoc, Run workflow*.
 
 Releases of this repository are tagged `soms-v<our version>` and name the SignuDoc version they carry. See [Releases](../../releases).
 
