@@ -5,18 +5,21 @@ Our own e-signature site, replacing DocuSign. Staff upload a PDF, place fields, 
 It runs [SignuDoc](https://github.com/NYLLON-SOFTWARE/SignuDoc) (MIT licensed, unmodified) on our own Vercel account, with a Neon Postgres database, a private Vercel Blob file store and Resend for email.
 
 > [!WARNING]
-> **No patient documents. No PHI.**
-> This site is **not** HIPAA-covered: SignuDoc is not built for protected health information, and the free Vercel, Neon and Resend plans come with no Business Associate Agreement (BAA).
-> Delivery tickets, assignment of benefits (AOB), ABNs, CMNs, intake forms, prescriptions, or anything with a patient's diagnosis, insurance or Medicare number **must stay on a BAA-covered tool** (DocuSign with a BAA, or another HIPAA-covered e-signature service).
+> **What may and may not go into a document here.** Sherman Oaks Medical Supplies sells to private, cash-pay customers (card, check, cash) and does not bill insurance. Signed documents are stored in our database and file store and emailed to every signer, so:
+> - **Never enter full card numbers, CVV codes or card expiry dates** in a document or field. That would put card data outside our payment processor and break PCI DSS rules. The last 4 digits and the billing ZIP are fine.
+> - **Avoid full ID numbers** (driver's license, passport). Record that ID was checked, or the last 4 digits. A full ID number is "personal information" under California's data-breach law.
+> - **No diagnoses, prescriptions or medical conditions.** Even without insurance, California's medical-privacy law (CMIA) can apply to a health-care supplier's customer records. Describe the product sold, not why the customer needs it.
+> - **No insurance or Medicare information.** If we ever start billing insurance, HIPAA applies and those documents need a tool that signs a Business Associate Agreement (BAA). This site does not have one.
 
 ## What it's for
 
-| ✅ Use SignuDoc for                         | ❌ Never use it for                                      |
-| ------------------------------------------- | ------------------------------------------------------- |
-| Vendor and supplier contracts, NDAs         | Anything with patient names tied to health or insurance |
-| Purchase orders, quotes, approvals          | Delivery tickets, proof of delivery for patients        |
-| Employee offer letters, HR policies, W-4/I-9 acknowledgements | AOB, ABN, CMN, DWO, prescriptions, intake forms |
-| Equipment rental agreements with businesses | Wills, court documents, notarized documents             |
+| ✅ Use SignuDoc for                                          | ❌ Never put in a document                                |
+| ------------------------------------------------------------ | --------------------------------------------------------- |
+| Customer sales and rental agreements, receipts, return forms | Full card numbers, CVV, card expiry dates                  |
+| Customer name, address, phone, email, billing ZIP            | Full driver's license or passport numbers                  |
+| Vendor and supplier contracts, NDAs, purchase orders, quotes | Diagnoses, prescriptions, medical conditions               |
+| Employee offer letters, HR policies, W-4/I-9 acknowledgements | Insurance, Medicare or Medi-Cal numbers or claims          |
+|                                                              | Wills, court documents, notarized documents                |
 
 When in doubt, ask the administrator before sending.
 
@@ -40,7 +43,7 @@ About 100 documents a month fits inside the free plans (they carry roughly 250 a
 | Neon (database)    | Free               | $0            |
 | Vercel Blob (files)| included in Vercel | $0            |
 | Resend (email)     | Free (3,000/month, 100/day) | $0   |
-| **Total**          |                    | **$0** (vs. $3,500 for DocuSign) |
+| **Total**          |                    | **$0**        |
 
 Vercel limits its Hobby plan to personal, non-commercial use. For a business the right plan is **Vercel Pro, $20 a month ($240 a year)**: upgrade the team under Vercel, Settings, Billing. Nothing else changes.
 
@@ -69,7 +72,7 @@ Still to do, by a person:
 1. Sign in, then **New document** and upload a PDF (PDF only, one per envelope).
 2. Add signers in signing order, plus anyone who only needs a copy.
 3. Drag fields onto the page (signature, initials, date, name, text, checkbox, dropdown) and assign each to a signer.
-4. Confirm the "no PHI" check above, then **Send**.
+4. Check the document against the rules above (no full card numbers, ID numbers or medical details), then **Send**.
 5. Follow it on the dashboard. Reminders go out automatically; void, remind or correct a signer's email from the envelope page.
 6. When it's done everyone gets the sealed PDF and audit certificate by email; it's also on the dashboard.
 
