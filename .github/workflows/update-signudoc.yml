@@ -394,4 +394,3 @@ jobs:
               "To let the workflow do it next time: Settings, Actions, General, \"Allow GitHub Actions to create and approve pull requests\"."
             echo "::warning::Open the pull request yourself: $compare"
           fi
-# register
