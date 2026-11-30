@@ -24,7 +24,7 @@ When in doubt, ask the administrator before sending.
 
 | What                | Where                                                                 |
 | ------------------- | --------------------------------------------------------------------- |
-| The site            | `https://signudoc-soms.vercel.app` (Vercel project `signudoc-soms`)  |
+| The site            | `https://sign.shermanoaksmedical.com` (Vercel project `signudoc-soms`; the old `signudoc-soms.vercel.app` redirects here) |
 | Vercel team         | Sherman Oaks Medical Supplies                                         |
 | Code                | this repository; every push to `main` deploys to production          |
 | Upstream project    | <https://github.com/NYLLON-SOFTWARE/SignuDoc>                         |
