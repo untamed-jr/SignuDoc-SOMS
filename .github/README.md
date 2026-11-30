@@ -36,8 +36,8 @@ This repository runs the company's own e-signature site, replacing DocuSign. Sta
 
 | Location                      | Address                                           | Phone          | Hours                               |
 | ----------------------------- | ------------------------------------------------- | -------------- | ----------------------------------- |
-| **Showroom**                  | 14120 Magnolia Blvd Ste A, Sherman Oaks, CA 91423 | (818) 981-9906 | Mon–Fri 9am–6pm · Sat 10am–3pm      |
-| **Repair Center & Warehouse** | 10725 San Fernando Rd, Pacoima, CA 91331          | (818) 896-9996 | Mon–Fri 9am–5:30pm · Sat–Sun closed |
+| **Showroom**                  | 14120 Magnolia Blvd Ste A, Sherman Oaks, CA 91423 | (818)&nbsp;981&#8209;9906 | Mon–Fri 9am–6pm · Sat 10am–3pm      |
+| **Repair Center & Warehouse** | 10725 San Fernando Rd, Pacoima, CA 91331          | (818)&nbsp;896&#8209;9996 | Mon–Fri 9am–5:30pm · Sat–Sun closed |
 
 ## What goes into a document
 
