@@ -1,111 +1,124 @@
-# Sherman Oaks Medical Supplies — e-signatures (SignuDoc)
+<p align="center">
+  <a href="https://shermanoaksmedical.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/soms-logo-light.png">
+      <img src="assets/soms-logo.png" alt="Sherman Oaks Medical Equipment" width="320">
+    </picture>
+  </a>
+</p>
 
-Our own e-signature site, replacing DocuSign. Staff upload a PDF, place fields, and email signing links; signers sign on any device without an account; everyone gets a sealed PDF with an audit certificate.
+<h3 align="center">E-signatures for Sherman Oaks Medical Supplies</h3>
 
-It runs [SignuDoc](https://github.com/NYLLON-SOFTWARE/SignuDoc) (MIT licensed, unmodified) on our own Vercel account, with a Neon Postgres database, a private Vercel Blob file store and Resend for email.
+<p align="center">
+  Send, sign and seal documents on our own infrastructure, built on the open-source <a href="https://github.com/NYLLON-SOFTWARE/SignuDoc">SignuDoc</a>.
+</p>
 
-> [!WARNING]
-> **What may and may not go into a document here.** Sherman Oaks Medical Supplies sells to private, cash-pay customers (card, check, cash) and does not bill insurance. Signed documents are stored in our database and file store and emailed to every signer, so:
-> - **Never enter full card numbers, CVV codes or card expiry dates** in a document or field. That would put card data outside our payment processor and break PCI DSS rules. The last 4 digits and the billing ZIP are fine.
-> - **Avoid full ID numbers** (driver's license, passport). Record that ID was checked, or the last 4 digits. A full ID number is "personal information" under California's data-breach law.
-> - **No diagnoses, prescriptions or medical conditions.** Even without insurance, California's medical-privacy law (CMIA) can apply to a health-care supplier's customer records. Describe the product sold, not why the customer needs it.
-> - **No insurance or Medicare information.** If we ever start billing insurance, HIPAA applies and those documents need a tool that signs a Business Associate Agreement (BAA). This site does not have one.
+<p align="center">
+  <a href="https://sign.shermanoaksmedical.com"><b>sign.shermanoaksmedical.com</b></a> ·
+  <a href="https://shermanoaksmedical.com">shermanoaksmedical.com</a> ·
+  <a href="https://github.com/untamed-jr/SignuDoc-SOMS/releases">Releases</a>
+</p>
 
-## What it's for
+<p align="center">
+  <a href="https://github.com/untamed-jr/SignuDoc-SOMS/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/untamed-jr/SignuDoc-SOMS?label=release"></a>
+  <a href="https://github.com/NYLLON-SOFTWARE/SignuDoc/releases/tag/v0.9.4"><img alt="SignuDoc v0.9.4" src="https://img.shields.io/badge/SignuDoc-v0.9.4-5b4ee6"></a>
+  <a href="https://vercel.com"><img alt="Hosted on Vercel" src="https://img.shields.io/badge/hosted%20on-Vercel-000000?logo=vercel"></a>
+  <a href="../LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
+</p>
 
-| ✅ Use SignuDoc for                                          | ❌ Never put in a document                                |
-| ------------------------------------------------------------ | --------------------------------------------------------- |
-| Customer sales and rental agreements, receipts, return forms | Full card numbers, CVV, card expiry dates                  |
-| Customer name, address, phone, email, billing ZIP            | Full driver's license or passport numbers                  |
-| Vendor and supplier contracts, NDAs, purchase orders, quotes | Diagnoses, prescriptions, medical conditions               |
-| Employee offer letters, HR policies, W-4/I-9 acknowledgements | Insurance, Medicare or Medi-Cal numbers or claims          |
-|                                                              | Wills, court documents, notarized documents                |
+---
 
-When in doubt, ask the administrator before sending.
+## About
 
-## Addresses
+[Sherman Oaks Medical Supplies](https://shermanoaksmedical.com) sells, rents and repairs durable medical equipment (hospital beds, lift chairs, wheelchairs, mobility scooters, patient lifts, oxygen concentrators and bathroom safety) across Los Angeles and Southern California.
 
-| What                | Where                                                                 |
-| ------------------- | --------------------------------------------------------------------- |
-| The site            | `https://sign.shermanoaksmedical.com` (Vercel project `signudoc-soms`; the old `signudoc-soms.vercel.app` redirects here) |
-| Vercel team         | Sherman Oaks Medical Supplies                                         |
-| Code                | this repository; every push to `main` deploys to production          |
-| Upstream project    | <https://github.com/NYLLON-SOFTWARE/SignuDoc>                         |
-| Verify a signed PDF | `<site>/verify`                                                       |
+This repository runs the company's own e-signature site, replacing DocuSign. Staff upload a PDF, place fields and email a signing link. Customers sign on any phone or computer without an account, and everyone receives a sealed PDF with an audit certificate that anyone can check on the site's `/verify` page.
 
-## What it costs
+| Location                      | Address                                           | Phone          | Hours                               |
+| ----------------------------- | ------------------------------------------------- | -------------- | ----------------------------------- |
+| **Showroom**                  | 14120 Magnolia Blvd Ste A, Sherman Oaks, CA 91423 | (818) 981-9906 | Mon–Fri 9am–6pm · Sat 10am–3pm      |
+| **Repair Center & Warehouse** | 10725 San Fernando Rd, Pacoima, CA 91331          | (818) 896-9996 | Mon–Fri 9am–5:30pm · Sat–Sun closed |
 
-About 100 documents a month fits inside the free plans (they carry roughly 250 a month).
+## What goes into a document
 
-| Service            | Plan               | Cost per year |
-| ------------------ | ------------------ | ------------- |
-| Vercel (hosting)   | Hobby, free        | $0            |
-| Neon (database)    | Free               | $0            |
-| Vercel Blob (files)| included in Vercel | $0            |
-| Resend (email)     | Free (3,000/month, 100/day) | $0   |
-| **Total**          |                    | **$0**        |
+Sherman Oaks Medical Supplies sells to private, cash-pay customers (card, check or cash) and does not bill insurance. Signed documents are stored in our database and file store and emailed to every signer, so staff follow these rules on every document.
 
-Vercel limits its Hobby plan to personal, non-commercial use. For a business the right plan is **Vercel Pro, $20 a month ($240 a year)**: upgrade the team under Vercel, Settings, Billing. Nothing else changes.
+| ✅ Fine to use                                              | ❌ Never put in a document                      |
+| ----------------------------------------------------------- | ----------------------------------------------- |
+| Sales, rental and repair agreements, receipts, return forms | Full card numbers, CVV codes, card expiry dates |
+| Customer name, address, phone, email, billing ZIP           | Full driver's license or passport numbers       |
+| Last 4 digits of a card, "ID checked"                       | Diagnoses, prescriptions, medical conditions    |
+| Vendor contracts, NDAs, purchase orders, quotes             | Insurance, Medicare or Medi-Cal information     |
+| Offer letters, HR policies, W-4 and I-9 acknowledgements    | Wills, court or notarized documents             |
 
-Watch the **100 emails a day** limit on Resend's free plan: one two-signer document uses about five emails. Free plans never bill for going over; they stop until the month resets.
+> [!IMPORTANT]
+> - **Card data** stays in the payment processor. A full card number in a signed PDF breaks PCI DSS rules.
+> - **ID numbers** count as personal information under California's data-breach law. Record that ID was checked, or the last 4 digits.
+> - **Medical details** can fall under California's medical-privacy law (CMIA) even without insurance. Describe the product sold, not why the customer needs it. Prescriptions for oxygen equipment are handled outside this site.
+> - **Insurance:** if the business ever bills insurance, HIPAA applies and those documents need a tool that signs a Business Associate Agreement (BAA). This site does not have one.
+>
+> When in doubt, ask the administrator before sending.
 
-## First-time setup checklist
+## Using the site (staff)
 
-Done by the deployment:
-
-- [x] Repository with SignuDoc v0.9.4 and its full history (so updates merge cleanly)
-- [x] Vercel project linked to this repository
-- [x] Neon Postgres database, private Blob store and Resend email connected
-- [x] Database tables created by the first build
-
-Still to do, by a person:
-
-1. **Claim the site straight away.** Open the site; it opens on `/setup`. Enter the organization name `Sherman Oaks Medical Supplies`, the support email, and create the administrator account with your own password. The first visitor becomes the administrator.
-2. **Turn on two-step sign-in** for yourself, then under Settings require it for everyone.
-3. **Settings, Organization:** upload the logo, set the brand color, set who may create accounts (choose "people at your email domains": `shermanoaksmedical.com`), and set how long finished documents are kept.
-4. **Lock down the database secrets** (clears the yellow "Needs Attention" badge): see [Database variables marked "Needs Attention"](../docs/self-hosting.md#database-variables-marked-needs-attention). Do this before staff start using it.
-5. **Email from our own domain** (needed before sending to anyone outside): under Settings, Organization, set "Send email from" to `notifications@sign.shermanoaksmedical.com`, then add the DNS records the page lists wherever `shermanoaksmedical.com` DNS is managed. Until then email reaches only the Resend account's own address, which is fine for a test send to yourself.
-6. **Optional:** a nicer address such as `sign.shermanoaksmedical.com` for the site itself: add it under the Vercel project, Settings, Domains, then redeploy.
-
-## Everyday use (staff)
-
-1. Sign in, then **New document** and upload a PDF (PDF only, one per envelope).
+1. Sign in at **[sign.shermanoaksmedical.com](https://sign.shermanoaksmedical.com)**, then choose **New document** and upload a PDF (one PDF per envelope).
 2. Add signers in signing order, plus anyone who only needs a copy.
-3. Drag fields onto the page (signature, initials, date, name, text, checkbox, dropdown) and assign each to a signer.
-4. Check the document against the rules above (no full card numbers, ID numbers or medical details), then **Send**.
-5. Follow it on the dashboard. Reminders go out automatically; void, remind or correct a signer's email from the envelope page.
-6. When it's done everyone gets the sealed PDF and audit certificate by email; it's also on the dashboard.
+3. Drag fields onto the page (signature, initials, date, name, text, checkbox, dropdown) and assign each one to a signer.
+4. Check the document against the rules above, then **Send**.
+5. Follow it on the dashboard. Reminders go out automatically. Void it, send a reminder or correct a signer's email from the envelope page.
+6. When everyone has signed, each person gets the sealed PDF and audit certificate by email. It's also on the dashboard.
 
-Documents you send every week: open a finished envelope and choose **Save as template**.
+For documents you send every week, open a finished envelope and choose **Save as template**.
+
+## How it's built
+
+| Part     | Service                                                                              | Plan  |
+| -------- | ------------------------------------------------------------------------------------ | ----- |
+| App      | [SignuDoc](https://github.com/NYLLON-SOFTWARE/SignuDoc) v0.9.4 (Next.js), unmodified | MIT   |
+| Hosting  | Vercel project `signudoc-soms`, deploying `main` to production                       | Hobby |
+| Database | Neon Postgres                                                                        | Free  |
+| Files    | Private Vercel Blob store (PDFs are never publicly reachable)                        | Free  |
+| Email    | Resend, sending from `notifications@sign.shermanoaksmedical.com`                     | Free  |
+| DNS      | Cloudflare (`sign.shermanoaksmedical.com`)                                           | —     |
+
+The free plans carry about 250 documents a month, well above our roughly 100. They never bill for going over; they pause until the month resets. Resend's free plan also has a limit of **100 emails a day**, and a two-signer document uses about five. Vercel limits its Hobby plan to non-commercial use, so the long-term plan for a business is **Vercel Pro at $20 a month**.
+
+The only files this repository adds to SignuDoc live in `.github/`: this README, the logos in `.github/assets/` and the release notes in `.github/releases/`.
 
 ## Keeping it up to date
 
-The **Update SignuDoc** GitHub Actions workflow runs every Monday, merges the newest SignuDoc release on a branch, and opens a pull request. Vercel builds a preview; merge the pull request to go live. Because this repository keeps SignuDoc's history and our only change is this README (in `.github/`), updates merge cleanly.
+The **Update SignuDoc** workflow (GitHub Actions) runs every Monday. When SignuDoc publishes a new release, it merges it on a branch and opens a pull request. To take the update, open the pull request, check the Vercel **Preview** link, then **Merge pull request**. Vercel deploys it and applies any database changes. To check right away, go to **Actions**, then **Update SignuDoc**, then **Run workflow**.
 
-This needs GitHub Actions turned on for this repository (done once, already set): *Settings, Actions, General*, then **Allow all actions and reusable workflows**, and under *Workflow permissions* **Read and write permissions** with **Allow GitHub Actions to create and approve pull requests** ticked. If SignuDoc's "Open the update workflow" button gives a 404, check these first.
+Because this repository keeps SignuDoc's full history and changes nothing outside `.github/`, updates merge cleanly.
 
-To take an update: open the pull request the workflow made, check the Vercel **Preview** link, then **Merge pull request**. Vercel deploys it and applies any database changes. To check for an update right away: *Actions, Update SignuDoc, Run workflow*.
+<details>
+<summary>GitHub settings the workflow needs (already set)</summary>
 
-Releases of this repository follow this format (see [Releases](../../releases) and `v1.0` as the example):
+In **Settings**, then **Actions**, then **General**: **Allow all actions and reusable workflows**; under *Workflow permissions*, **Read and write permissions** with **Allow GitHub Actions to create and approve pull requests** ticked. If SignuDoc's "Open the update workflow" button gives a 404, check these first.
 
-| Field       | Format                                                    | Example                                      |
-| ----------- | --------------------------------------------------------- | -------------------------------------------- |
-| Tag         | `v<our version>`, created on `main`                       | `v1.0`                                       |
-| Title       | `v<our version> (SignuDoc v<their version>)`              | `v1.0 (SignuDoc v0.9.4)`                     |
-| Description | first line in bold: `**SOMS e-signatures v<our version> (SignuDoc v<their version>)**`, then the notes | see `.github/releases/v1.0.md` |
+</details>
 
-Our version numbers drop a third digit that is 0: `v1.0`, `v2.0`, `v1.1`, `v2.1`, but `v1.1.1`, `v1.4.1`, `v1.4.555`. Release notes are kept in `.github/releases/v<our version>.md`. SignuDoc's own versions (such as `v0.9.4`) keep their three-digit format and live only in the brackets.
+## Releases
+
+| Field       | Format                                                                                                  | Example                    |
+| ----------- | ------------------------------------------------------------------------------------------------------- | -------------------------- |
+| Tag         | `v<our version>`, created on `main`                                                                     | `v1.0`                     |
+| Title       | `v<our version> (SignuDoc v<their version>)`                                                            | `v1.0 (SignuDoc v0.9.4)`   |
+| Description | first line in bold, `**SOMS e-signatures v<our version> (SignuDoc v<their version>)**`, then the notes | `.github/releases/v1.0.md` |
+
+Our version numbers drop a third digit that is 0: `v1.0`, `v1.1`, `v2.0`, but `v1.1.1` and `v1.4.555`. Taking a SignuDoc update bumps the middle number. SignuDoc's own versions keep their three-digit format and appear only in the brackets. Release notes are kept in `.github/releases/v<our version>.md`.
 
 ## Help
 
-- Using the site: the support address shown on every signing page.
-- How SignuDoc works: [self-hosting guide](../docs/self-hosting.md), [backup and restore](../docs/backup-and-restore.md), [API](../docs/api.md).
-- SignuDoc bugs: [upstream issues](https://github.com/NYLLON-SOFTWARE/SignuDoc/issues).
-
-SignuDoc is not legal advice; whether an e-signature is enough for a given document depends on the document. SignuDoc is © Nyllon Software, [MIT licensed](../LICENSE), and is not affiliated with DocuSign.
-
+- **Using the site:** the support address shown on every signing page.
+- **How SignuDoc works:** [self-hosting guide](../docs/self-hosting.md), [backup and restore](../docs/backup-and-restore.md), [API](../docs/api.md).
+- **SignuDoc bugs:** [upstream issues](https://github.com/NYLLON-SOFTWARE/SignuDoc/issues).
 
 ## Maintainers
 
 - [@untamed-jr](https://github.com/untamed-jr): Developer. Deployment, infrastructure (Vercel, Neon, Resend, Cloudflare DNS), configuration and documentation.
 - Built with [Claude Code](https://claude.com/claude-code)
+
+## License and trademarks
+
+SignuDoc is © Nyllon Software and [MIT licensed](../LICENSE). The Sherman Oaks Medical logo and name in `.github/assets/` belong to Sherman Oaks Medical Supplies and are **not** covered by the MIT license. This project is not affiliated with or endorsed by DocuSign, Inc. Nothing here is legal advice: whether an e-signature is enough for a given document depends on the document.
