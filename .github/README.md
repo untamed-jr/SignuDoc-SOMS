@@ -27,7 +27,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/untamed-jr/SignuDoc-SOMS/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/untamed-jr/SignuDoc-SOMS?label=release"></a>
+  <a href="https://github.com/untamed-jr/SignuDoc-SOMS/releases/tag/v1.0.1"><img alt="Release v1.0.1" src="https://img.shields.io/badge/release-v1.0.1-0a7bbb"></a>
   <a href="https://github.com/NYLLON-SOFTWARE/SignuDoc/releases/tag/v0.9.5"><img alt="SignuDoc v0.9.5" src="https://img.shields.io/badge/SignuDoc-v0.9.5-5b4ee6"></a>
   <a href="https://vercel.com"><img alt="Hosted on Vercel" src="https://img.shields.io/badge/hosted%20on-Vercel-000000?logo=vercel"></a>
   <a href="../LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
@@ -109,9 +109,9 @@ In **Settings**, then **Actions**, then **General**: **Allow all actions and reu
 
 | Field       | Format                                                                                                  | Example                    |
 | ----------- | ------------------------------------------------------------------------------------------------------- | -------------------------- |
-| Tag         | `v<our version>`, created on `main`                                                                     | `v1.0`                     |
-| Title       | `v<our version> (SignuDoc v<their version>)`                                                            | `v1.0 (SignuDoc v0.9.4)`   |
-| Description | first line in bold, `**SOMS e-signatures v<our version> (SignuDoc v<their version>)**`, then the notes | `.github/releases/v1.0.md` |
+| Tag         | `v<our version>`, created on `main`                                                                     | `v1.0.1`                   |
+| Title       | `v<our version> (SignuDoc v<their version>)`                                                            | `v1.0.1 (SignuDoc v0.9.5)` |
+| Description | first line in bold, `**SOMS e-signatures v<our version> (SignuDoc v<their version>)**`, then the notes | `.github/releases/v1.0.1.md` |
 
 Our version numbers drop a third digit that is 0: `v1.0`, `v1.1`, `v2.0`, but `v1.1.1` and `v1.4.555`. Our version moves at the same level as SignuDoc's: a SignuDoc patch (`0.9.4` → `0.9.5`) bumps our last number (`v1.0` → `v1.0.1`), a SignuDoc minor release (`0.9.x` → `0.10.0`) bumps our middle number (`v1.0.1` → `v1.1`), and a SignuDoc major release bumps our first number. SignuDoc's own versions keep their three-digit format and appear only in the brackets. Release notes are kept in `.github/releases/v<our version>.md`.
 
