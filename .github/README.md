@@ -2,7 +2,14 @@
   <a href="https://shermanoaksmedical.com">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/soms-logo-light.png">
-      <img src="assets/soms-logo.png" alt="Sherman Oaks Medical Equipment" width="320">
+      <img src="assets/soms-logo.png" alt="Sherman Oaks Medical Equipment" height="64">
+    </picture>
+  </a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://github.com/NYLLON-SOFTWARE/SignuDoc">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/signudoc-logo-light.png">
+      <img src="assets/signudoc-logo.png" alt="SignuDoc" height="64">
     </picture>
   </a>
 </p>
@@ -121,4 +128,4 @@ Our version numbers drop a third digit that is 0: `v1.0`, `v1.1`, `v2.0`, but `v
 
 ## License and trademarks
 
-SignuDoc is © Nyllon Software and [MIT licensed](../LICENSE). The Sherman Oaks Medical logo and name in `.github/assets/` belong to Sherman Oaks Medical Supplies and are **not** covered by the MIT license. This project is not affiliated with or endorsed by DocuSign, Inc. Nothing here is legal advice: whether an e-signature is enough for a given document depends on the document.
+SignuDoc is © Nyllon Software and [MIT licensed](../LICENSE). The Sherman Oaks Medical logo and name in `.github/assets/` belong to Sherman Oaks Medical Supplies and are **not** covered by the MIT license. The SignuDoc name and logo belong to Nyllon Software and are shown here to credit the project this site is built on. This project is not affiliated with or endorsed by DocuSign, Inc. Nothing here is legal advice: whether an e-signature is enough for a given document depends on the document.
