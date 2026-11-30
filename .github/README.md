@@ -83,7 +83,9 @@ This needs GitHub Actions turned on for this repository (done once, already set)
 
 To take an update: open the pull request the workflow made, check the Vercel **Preview** link, then **Merge pull request**. Vercel deploys it and applies any database changes. To check for an update right away: *Actions, Update SignuDoc, Run workflow*.
 
-Releases of this repository are tagged `soms-v<our version>` and name the SignuDoc version they carry. See [Releases](../../releases).
+Releases of this repository are tagged `soms-v<our version>` and titled `SOMS e-signatures <our version> (SignuDoc v<their version>)`. See [Releases](../../releases).
+
+Our version numbers drop a third digit that is 0: `1.0`, `2.0`, `1.1`, `2.1`, but `1.1.1`, `1.4.1`, `1.4.555`. Release notes live in `.github/releases/soms-v<our version>.md`. SignuDoc's own versions (such as `v0.9.4`) keep their format.
 
 ## Help
 
