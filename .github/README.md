@@ -28,7 +28,7 @@
 
 <p align="center">
   <a href="https://github.com/untamed-jr/SignuDoc-SOMS/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/untamed-jr/SignuDoc-SOMS?label=release"></a>
-  <a href="https://github.com/NYLLON-SOFTWARE/SignuDoc/releases/tag/v0.9.4"><img alt="SignuDoc v0.9.4" src="https://img.shields.io/badge/SignuDoc-v0.9.4-5b4ee6"></a>
+  <a href="https://github.com/NYLLON-SOFTWARE/SignuDoc/releases/tag/v0.9.5"><img alt="SignuDoc v0.9.5" src="https://img.shields.io/badge/SignuDoc-v0.9.5-5b4ee6"></a>
   <a href="https://vercel.com"><img alt="Hosted on Vercel" src="https://img.shields.io/badge/hosted%20on-Vercel-000000?logo=vercel"></a>
   <a href="../LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
 </p>
@@ -81,7 +81,7 @@ For documents you send every week, open a finished envelope and choose **Save as
 
 | Part     | Service                                                                              | Plan  |
 | -------- | ------------------------------------------------------------------------------------ | ----- |
-| App      | [SignuDoc](https://github.com/NYLLON-SOFTWARE/SignuDoc) v0.9.4 (Next.js), unmodified | MIT   |
+| App      | [SignuDoc](https://github.com/NYLLON-SOFTWARE/SignuDoc) v0.9.5 (Next.js), unmodified | MIT   |
 | Hosting  | Vercel project `signudoc-soms`, deploying `main` to production                       | Hobby |
 | Database | Neon Postgres                                                                        | Free  |
 | Files    | Private Vercel Blob store (PDFs are never publicly reachable)                        | Free  |
