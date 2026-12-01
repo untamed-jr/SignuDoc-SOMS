@@ -27,7 +27,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/untamed-jr/SignuDoc-SOMS/releases/tag/v1.0.1"><img alt="Release v1.0.1" src="https://img.shields.io/badge/release-v1.0.1-0a7bbb"></a>
+  <a href="https://github.com/untamed-jr/SignuDoc-SOMS/releases/tag/v1.0.2"><img alt="Release v1.0.2" src="https://img.shields.io/badge/release-v1.0.2-0a7bbb"></a>
   <a href="https://github.com/NYLLON-SOFTWARE/SignuDoc/releases/tag/v0.9.5"><img alt="SignuDoc v0.9.5" src="https://img.shields.io/badge/SignuDoc-v0.9.5-5b4ee6"></a>
   <a href="https://vercel.com"><img alt="Hosted on Vercel" src="https://img.shields.io/badge/hosted%20on-Vercel-000000?logo=vercel"></a>
   <a href="../LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
@@ -41,8 +41,8 @@
 
 This repository runs the company's own e-signature site, replacing DocuSign. Staff upload a PDF, place fields and email a signing link. Customers sign on any phone or computer without an account, and everyone receives a sealed PDF with an audit certificate that anyone can check on the site's `/verify` page.
 
-| Location                      | Address                                           | Phone          | Hours                               |
-| ----------------------------- | ------------------------------------------------- | -------------- | ----------------------------------- |
+| Location                      | Address                                           | Phone                     | Hours                               |
+| ----------------------------- | ------------------------------------------------- | ------------------------- | ----------------------------------- |
 | **Showroom**                  | 14120 Magnolia Blvd Ste A, Sherman Oaks, CA 91423 | (818)&nbsp;981&#8209;9906 | Mon–Fri 9am–6pm · Sat 10am–3pm      |
 | **Repair Center & Warehouse** | 10725 San Fernando Rd, Pacoima, CA 91331          | (818)&nbsp;896&#8209;9996 | Mon–Fri 9am–5:30pm · Sat–Sun closed |
 
@@ -59,6 +59,7 @@ Sherman Oaks Medical Supplies sells to private, cash-pay customers (card, check 
 | Offer letters, HR policies, W-4 and I-9 acknowledgements    | Wills, court or notarized documents             |
 
 > [!IMPORTANT]
+>
 > - **Card data** stays in the payment processor. A full card number in a signed PDF breaks PCI DSS rules.
 > - **ID numbers** count as personal information under California's data-breach law. Record that ID was checked, or the last 4 digits.
 > - **Medical details** can fall under California's medical-privacy law (CMIA) even without insurance. Describe the product sold, not why the customer needs it. Prescriptions for oxygen equipment are handled outside this site.
@@ -79,41 +80,43 @@ For documents you send every week, open a finished envelope and choose **Save as
 
 ## How it's built
 
-| Part     | Service                                                                              | Plan  |
-| -------- | ------------------------------------------------------------------------------------ | ----- |
-| App      | [SignuDoc](https://github.com/NYLLON-SOFTWARE/SignuDoc) v0.9.5 (Next.js), unmodified | MIT   |
-| Hosting  | Vercel project `signudoc-soms`, deploying `main` to production                       | Hobby |
-| Database | Neon Postgres                                                                        | Free  |
-| Files    | Private Vercel Blob store (PDFs are never publicly reachable)                        | Free  |
-| Email    | Resend, sending from `notifications@sign.shermanoaksmedical.com`                     | Free  |
-| DNS      | Cloudflare (`sign.shermanoaksmedical.com`)                                           | —     |
+| Part     | Service                                                                                                | Plan  |
+| -------- | ------------------------------------------------------------------------------------------------------ | ----- |
+| App      | [SignuDoc](https://github.com/NYLLON-SOFTWARE/SignuDoc) v0.9.5 (Next.js), plus one fix of ours (below) | MIT   |
+| Hosting  | Vercel project `signudoc-soms`, deploying `main` to production                                         | Hobby |
+| Database | Neon Postgres                                                                                          | Free  |
+| Files    | Private Vercel Blob store (PDFs are never publicly reachable)                                          | Free  |
+| Email    | Resend, sending from `notifications@sign.shermanoaksmedical.com`                                       | Free  |
+| DNS      | Cloudflare (`sign.shermanoaksmedical.com`)                                                             | —     |
 
 The free plans carry about 250 documents a month, well above our roughly 100. They never bill for going over; they pause until the month resets. Resend's free plan also has a limit of **100 emails a day**, and a two-signer document uses about five. Vercel limits its Hobby plan to non-commercial use, so the long-term plan for a business is **Vercel Pro at $20 a month**.
 
-The only files this repository adds to SignuDoc live in `.github/`: this README, the logos in `.github/assets/` and the release notes in `.github/releases/`.
+Besides `.github/` (this README, the logos in `.github/assets/` and the release notes in `.github/releases/`), this repository changes SignuDoc in one place:
+
+- **Filled-in PDF forms keep their values when sealed.** Some programs that fill PDF forms save each typed value without the label PDF readers need to draw it once the form is flattened, so the sealed copy came out blank. `src/lib/services/pdf-form-appearances.ts` adds the label just before flattening (called from `pdf-revision.ts` and `pdf-finalize.ts`), with tests in `pdf-form-appearances.test.ts`. Reported upstream; drop this change once SignuDoc ships its own fix.
 
 ## Keeping it up to date
 
 The **Update SignuDoc** workflow (GitHub Actions) runs every Monday. When SignuDoc publishes a new release, it merges it on a branch and opens a pull request. To take the update, open the pull request, check the Vercel **Preview** link, then **Merge pull request**. Vercel deploys it and applies any database changes. To check right away, go to **Actions**, then **Update SignuDoc**, then **Run workflow**.
 
-Because this repository keeps SignuDoc's full history and changes nothing outside `.github/`, updates merge cleanly.
+Because this repository keeps SignuDoc's full history and changes very little outside `.github/`, updates normally merge cleanly. If an update pull request reports a clash in `pdf-revision.ts` or `pdf-finalize.ts`, it touches the lines of our form fix: keep SignuDoc's version and re-add the one `labelFieldAppearanceStreams(...)` call before `getForm().flatten()`.
 
 <details>
 <summary>GitHub settings the workflow needs (already set)</summary>
 
-In **Settings**, then **Actions**, then **General**: **Allow all actions and reusable workflows**; under *Workflow permissions*, **Read and write permissions** with **Allow GitHub Actions to create and approve pull requests** ticked. If SignuDoc's "Open the update workflow" button gives a 404, check these first.
+In **Settings**, then **Actions**, then **General**: **Allow all actions and reusable workflows**; under _Workflow permissions_, **Read and write permissions** with **Allow GitHub Actions to create and approve pull requests** ticked. If SignuDoc's "Open the update workflow" button gives a 404, check these first.
 
 </details>
 
 ## Releases
 
-| Field       | Format                                                                                                  | Example                    |
-| ----------- | ------------------------------------------------------------------------------------------------------- | -------------------------- |
-| Tag         | `v<our version>`, created on `main`                                                                     | `v1.0.1`                   |
-| Title       | `v<our version> (SignuDoc v<their version>)`                                                            | `v1.0.1 (SignuDoc v0.9.5)` |
-| Description | first line in bold, `**SOMS e-signatures v<our version> (SignuDoc v<their version>)**`, then the notes | `.github/releases/v1.0.1.md` |
+| Field       | Format                                                                                                 | Example                      |
+| ----------- | ------------------------------------------------------------------------------------------------------ | ---------------------------- |
+| Tag         | `v<our version>`, created on `main`                                                                    | `v1.0.2`                     |
+| Title       | `v<our version> (SignuDoc v<their version>)`                                                           | `v1.0.2 (SignuDoc v0.9.5)`   |
+| Description | first line in bold, `**SOMS e-signatures v<our version> (SignuDoc v<their version>)**`, then the notes | `.github/releases/v1.0.2.md` |
 
-Our version numbers drop a third digit that is 0: `v1.0`, `v1.1`, `v2.0`, but `v1.1.1` and `v1.4.555`. Our version moves at the same level as SignuDoc's: a SignuDoc patch (`0.9.4` → `0.9.5`) bumps our last number (`v1.0` → `v1.0.1`), a SignuDoc minor release (`0.9.x` → `0.10.0`) bumps our middle number (`v1.0.1` → `v1.1`), and a SignuDoc major release bumps our first number. SignuDoc's own versions keep their three-digit format and appear only in the brackets. Release notes are kept in `.github/releases/v<our version>.md`.
+Our version numbers drop a third digit that is 0: `v1.0`, `v1.1`, `v2.0`, but `v1.1.1` and `v1.4.555`. Our version moves at the same level as SignuDoc's: a SignuDoc patch (`0.9.4` → `0.9.5`) bumps our last number (`v1.0` → `v1.0.1`), a SignuDoc minor release (`0.9.x` → `0.10.0`) bumps our middle number (`v1.0.1` → `v1.1`), and a SignuDoc major release bumps our first number. A fix of our own, with SignuDoc unchanged, also bumps the last number (`v1.0.1` → `v1.0.2`). SignuDoc's own versions keep their three-digit format and appear only in the brackets. Release notes are kept in `.github/releases/v<our version>.md`.
 
 **When you publish a release**, update all of these together:
 
