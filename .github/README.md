@@ -27,7 +27,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/untamed-jr/SignuDoc-SOMS/releases/tag/v1.0.4"><img alt="Release v1.0.4" src="https://img.shields.io/badge/release-v1.0.4-0a7bbb"></a>
+  <a href="https://github.com/untamed-jr/SignuDoc-SOMS/releases/tag/v1.0.4"><img alt="Release v1.0.4" src="https://img.shields.io/badge/release-v1.0.4-0a7bbb.svg"></a>
   <a href="https://github.com/NYLLON-SOFTWARE/SignuDoc/releases/tag/v0.9.7"><img alt="SignuDoc v0.9.7" src="https://img.shields.io/badge/SignuDoc-v0.9.7-5b4ee6"></a>
   <a href="https://vercel.com"><img alt="Hosted on Vercel" src="https://img.shields.io/badge/hosted%20on-Vercel-000000?logo=vercel"></a>
   <a href="../LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
