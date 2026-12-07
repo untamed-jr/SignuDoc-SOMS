@@ -27,8 +27,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/untamed-jr/SignuDoc-SOMS/releases/tag/v1.0.3"><img alt="Release v1.0.3" src="https://img.shields.io/badge/release-v1.0.3-0a7bbb"></a>
-  <a href="https://github.com/NYLLON-SOFTWARE/SignuDoc/releases/tag/v0.9.6"><img alt="SignuDoc v0.9.6" src="https://img.shields.io/badge/SignuDoc-v0.9.6-5b4ee6"></a>
+  <a href="https://github.com/untamed-jr/SignuDoc-SOMS/releases/tag/v1.0.4"><img alt="Release v1.0.4" src="https://img.shields.io/badge/release-v1.0.4-0a7bbb"></a>
+  <a href="https://github.com/NYLLON-SOFTWARE/SignuDoc/releases/tag/v0.9.7"><img alt="SignuDoc v0.9.7" src="https://img.shields.io/badge/SignuDoc-v0.9.7-5b4ee6"></a>
   <a href="https://vercel.com"><img alt="Hosted on Vercel" src="https://img.shields.io/badge/hosted%20on-Vercel-000000?logo=vercel"></a>
   <a href="../LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
 </p>
@@ -80,26 +80,26 @@ For documents you send every week, open a finished envelope and choose **Save as
 
 ## How it's built
 
-| Part     | Service                                                                                                | Plan  |
-| -------- | ------------------------------------------------------------------------------------------------------ | ----- |
-| App      | [SignuDoc](https://github.com/NYLLON-SOFTWARE/SignuDoc) v0.9.6 (Next.js), plus one fix of ours (below) | MIT   |
-| Hosting  | Vercel project `signudoc-soms`, deploying `main` to production                                         | Hobby |
-| Database | Neon Postgres                                                                                          | Free  |
-| Files    | Private Vercel Blob store (PDFs are never publicly reachable)                                          | Free  |
-| Email    | Resend, sending from `notifications@sign.shermanoaksmedical.com`                                       | Free  |
-| DNS      | Cloudflare (`sign.shermanoaksmedical.com`)                                                             | —     |
+| Part     | Service                                                                              | Plan  |
+| -------- | ------------------------------------------------------------------------------------ | ----- |
+| App      | [SignuDoc](https://github.com/NYLLON-SOFTWARE/SignuDoc) v0.9.7 (Next.js), unmodified | MIT   |
+| Hosting  | Vercel project `signudoc-soms`, deploying `main` to production                       | Hobby |
+| Database | Neon Postgres                                                                        | Free  |
+| Files    | Private Vercel Blob store (PDFs are never publicly reachable)                        | Free  |
+| Email    | Resend, sending from `notifications@sign.shermanoaksmedical.com`                     | Free  |
+| DNS      | Cloudflare (`sign.shermanoaksmedical.com`)                                           | —     |
 
 The free plans carry about 250 documents a month, well above our roughly 100. They never bill for going over; they pause until the month resets. Resend's free plan also has a limit of **100 emails a day**, and a two-signer document uses about five. Vercel limits its Hobby plan to non-commercial use, so the long-term plan for a business is **Vercel Pro at $20 a month**.
 
-Besides `.github/` (this README, the logos in `.github/assets/` and the release notes in `.github/releases/`), this repository changes SignuDoc in one place:
+The only files this repository adds to SignuDoc live in `.github/`: this README, the logos in `.github/assets/` and the release notes in `.github/releases/`. Everything else is SignuDoc as released.
 
-- **Filled-in PDF forms keep their values when sealed.** Some programs that fill PDF forms save each typed value without the label PDF readers need to draw it once the form is flattened, so the sealed copy came out blank. `src/lib/services/pdf-form-appearances.ts` adds the label just before flattening (called from `pdf-revision.ts` and `pdf-finalize.ts`), with tests in `pdf-form-appearances.test.ts`. Reported upstream; drop this change once SignuDoc ships its own fix.
+We contributed one fix back to SignuDoc: filled-in PDF forms now keep their values when sealed ([NYLLON-SOFTWARE/SignuDoc v0.9.7](https://github.com/NYLLON-SOFTWARE/SignuDoc/releases/tag/v0.9.7)).
 
 ## Keeping it up to date
 
 The **Update SignuDoc** workflow (GitHub Actions) runs every Monday. When SignuDoc publishes a new release, it merges it on a branch and opens a pull request. To take the update, open the pull request, check the Vercel **Preview** link, then **Merge pull request**. Vercel deploys it and applies any database changes. To check right away, go to **Actions**, then **Update SignuDoc**, then **Run workflow**.
 
-Because this repository keeps SignuDoc's full history and changes very little outside `.github/`, updates normally merge cleanly. If an update pull request reports a clash in `pdf-revision.ts` or `pdf-finalize.ts`, it touches the lines of our form fix: keep SignuDoc's version and re-add the one `labelFieldAppearanceStreams(...)` call before `getForm().flatten()`.
+Because this repository keeps SignuDoc's full history and changes nothing outside `.github/`, updates merge cleanly.
 
 <details>
 <summary>GitHub settings the workflow needs (already set)</summary>
@@ -112,9 +112,9 @@ In **Settings**, then **Actions**, then **General**: **Allow all actions and reu
 
 | Field       | Format                                                                                                 | Example                      |
 | ----------- | ------------------------------------------------------------------------------------------------------ | ---------------------------- |
-| Tag         | `v<our version>`, created on `main`                                                                    | `v1.0.3`                     |
-| Title       | `v<our version> (SignuDoc v<their version>)`                                                           | `v1.0.3 (SignuDoc v0.9.6)`   |
-| Description | first line in bold, `**SOMS e-signatures v<our version> (SignuDoc v<their version>)**`, then the notes | `.github/releases/v1.0.3.md` |
+| Tag         | `v<our version>`, created on `main`                                                                    | `v1.0.4`                     |
+| Title       | `v<our version> (SignuDoc v<their version>)`                                                           | `v1.0.4 (SignuDoc v0.9.7)`   |
+| Description | first line in bold, `**SOMS e-signatures v<our version> (SignuDoc v<their version>)**`, then the notes | `.github/releases/v1.0.4.md` |
 
 Our version numbers drop a third digit that is 0: `v1.0`, `v1.1`, `v2.0`, but `v1.1.1` and `v1.4.555`. Our version moves at the same level as SignuDoc's: a SignuDoc patch (`0.9.4` → `0.9.5`) bumps our last number (`v1.0` → `v1.0.1`), a SignuDoc minor release (`0.9.x` → `0.10.0`) bumps our middle number (`v1.0.1` → `v1.1`), and a SignuDoc major release bumps our first number. A fix of our own, with SignuDoc unchanged, also bumps the last number (`v1.0.1` → `v1.0.2`). SignuDoc's own versions keep their three-digit format and appear only in the brackets. Release notes are kept in `.github/releases/v<our version>.md`.
 
@@ -137,6 +137,6 @@ Our version numbers drop a third digit that is 0: `v1.0`, `v1.1`, `v2.0`, but `v
 - [@untamed-jr](https://github.com/untamed-jr): Developer. Deployment, infrastructure (Vercel, Neon, Resend, Cloudflare DNS), configuration and documentation.
 - Built with [Claude Code](https://claude.com/claude-code)
 
-## License and trademarks
+## License, credits and trademarks
 
-SignuDoc is © Nyllon Software and [MIT licensed](../LICENSE). The Sherman Oaks Medical logo and name in `.github/assets/` belong to Sherman Oaks Medical Supplies and are **not** covered by the MIT license. The SignuDoc name and logo belong to Nyllon Software and are shown here to credit the project this site is built on. This project is not affiliated with or endorsed by DocuSign, Inc. Nothing here is legal advice: whether an e-signature is enough for a given document depends on the document.
+This site runs [SignuDoc](https://github.com/NYLLON-SOFTWARE/SignuDoc), Copyright (c) 2026 Nyllon Software, used under the [MIT License](../LICENSE). As that license requires, its copyright notice and license text ship unchanged with this repository in [`LICENSE`](../LICENSE). SignuDoc also redistributes third-party components (including PDF.js under Apache-2.0 and bundled fonts) under their own licenses: see [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) and [`LICENSES/`](../LICENSES). Keep these three files unchanged when taking updates. The Sherman Oaks Medical logo and name in `.github/assets/` belong to Sherman Oaks Medical Supplies and are **not** covered by the MIT license. The SignuDoc name and logo belong to Nyllon Software and are shown here to credit the project this site is built on. This project is not affiliated with or endorsed by DocuSign, Inc. Nothing here is legal advice: whether an e-signature is enough for a given document depends on the document.
