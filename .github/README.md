@@ -29,6 +29,8 @@
 <p align="center">
   <a href="https://github.com/untamed-jr/SignuDoc-SOMS/releases/tag/v1.0.4"><img alt="Release v1.0.4" src="https://img.shields.io/badge/release-v1.0.4-0a7bbb.svg"></a>
   <a href="https://github.com/NYLLON-SOFTWARE/SignuDoc/releases/tag/v0.9.7"><img alt="SignuDoc v0.9.7" src="https://img.shields.io/badge/SignuDoc-v0.9.7-5b4ee6"></a>
+  <a href="https://github.com/untamed-jr/SignuDoc-SOMS/actions/workflows/update-signudoc.yml"><img alt="Update SignuDoc" src="https://github.com/untamed-jr/SignuDoc-SOMS/actions/workflows/update-signudoc.yml/badge.svg"></a>
+  <a href="https://sign.shermanoaksmedical.com"><img alt="Site status" src="https://img.shields.io/website?url=https%3A%2F%2Fsign.shermanoaksmedical.com%2Flogin&label=site"></a>
   <a href="https://vercel.com"><img alt="Hosted on Vercel" src="https://img.shields.io/badge/hosted%20on-Vercel-000000?logo=vercel"></a>
   <a href="../LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
   <a href="https://github.com/prettier/prettier"><img alt="Code style: Prettier" src="https://img.shields.io/badge/code_style-prettier-ff69b4.svg"></a>
