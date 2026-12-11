@@ -98,6 +98,12 @@ import {
 import { withUserEmailLegalFooter } from "./services/email-legal-footer.ts";
 import { buildSigningInvitationEmail } from "./services/signing-invitation-email.ts";
 import {
+  copySignerPhones,
+  listSignerPhones,
+  saveSignerPhones,
+  textSigningLink,
+} from "./sms.ts";
+import {
   findTypedValueTooLongForField,
   loadInstallSealer,
   storeEnvelopeCertificatePdf,
@@ -423,6 +429,8 @@ export type DraftSignerStepSigner = {
   id: string;
   name: string;
   order: number;
+  /** Set on the signers step only: the mobile number texts go to. */
+  phone?: string | null;
   requireEmailCode?: boolean;
   /** A signer, or an approver who has no fields. */
   role: RecipientRole;
@@ -1040,6 +1048,8 @@ export async function copyEnvelopeToDraft(
           ],
         );
       }
+
+      await copySignerPhones(tx, signerIdBySourceId);
 
       for (const [index, recipient] of copyRecipients.entries()) {
         await tx.query(
@@ -2420,6 +2430,7 @@ export async function getDraftSignerStepDataForUser(
   }
 
   const checks = await listSignerCheckSettings(envelopeId, database);
+  const phones = await listSignerPhones(envelopeId, database);
 
   return {
     copyRecipients: await listCopyRecipientsForEnvelopeId(envelopeId, database),
@@ -2433,6 +2444,7 @@ export async function getDraftSignerStepDataForUser(
         id: signer.id,
         name: signer.name,
         order: signer.signOrder,
+        phone: phones.get(signer.id) ?? null,
         requireEmailCode: checks.get(signer.id)?.requireEmailCode ?? false,
         role: signer.role ?? "signer",
         signatureMeaning: checks.get(signer.id)?.signatureMeaning ?? null,
@@ -3503,6 +3515,16 @@ export async function sendDraftEnvelope(
       },
       database,
     );
+    await textSigningLink(
+      {
+        envelopeTitle: envelope.title,
+        kind: "invitation",
+        productName: branding.productName,
+        signerId: signer.id,
+        signingUrl: issuedLinks.get(signer.id)!.url,
+      },
+      database,
+    );
   }
 
   // Only now that the invitations are out is the envelope really sent.
@@ -3993,6 +4015,16 @@ export async function correctSentEnvelopeSigner(
           recipient: nextEmail,
           signerId,
           template: "signing_invitation",
+        },
+        tx,
+      );
+      await textSigningLink(
+        {
+          envelopeTitle: envelope.title,
+          kind: "invitation",
+          productName: branding.productName,
+          signerId,
+          signingUrl: issuedLink.url,
         },
         tx,
       );
@@ -4765,6 +4797,7 @@ export async function replaceDraftEnvelopeSigners(
       email: signer.email,
       id: persistedSignerId,
       name: signer.name,
+      phone: signer.phone,
       requireEmailCode: signer.requireEmailCode,
       role: signer.role ?? "signer",
       signatureMeaning: signer.signatureMeaning,
@@ -4931,6 +4964,8 @@ export async function replaceDraftEnvelopeSigners(
     if ((deletedSigners.rowCount ?? 0) > 0) {
       fieldsInvalidated = true;
     }
+
+    await saveSignerPhones(tx, nextSigners);
 
     for (const recipient of nextCopyRecipients) {
       await tx.query(

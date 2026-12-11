@@ -417,6 +417,8 @@ export type SignerDataExport = {
   exportedAt: string;
   fields: Record<string, unknown>[];
   note: string;
+  /** Mobile numbers given for text invitations, by envelope. */
+  phones: Record<string, unknown>[];
   webhookDeliveries: SignerWebhookDeliveryRow[];
 };
 
@@ -429,7 +431,7 @@ export async function exportSignerData(
   const envelopes = await listSignerEnvelopes(email, database);
   const signerIds = envelopes.map((row) => row.signerId);
   const envelopeIds = envelopes.map((row) => row.envelopeId);
-  const [fields, auditEvents, webhookDeliveries] = await Promise.all([
+  const [fields, auditEvents, webhookDeliveries, phones] = await Promise.all([
     queryMany<Record<string, unknown>>(
       database,
       `
@@ -468,10 +470,22 @@ export async function exportSignerData(
       [envelopeIds, email, signerIds],
     ),
     listSignerWebhookDeliveries(email, envelopeIds, database),
+    // Mobile numbers given for text invitations (sms.ts).
+    queryMany<Record<string, unknown>>(
+      database,
+      `
+        SELECT s.envelope_id AS "envelopeId", p.phone
+        FROM signer_phones p
+        JOIN signers s ON s.id = p.signer_id
+        WHERE p.signer_id = ANY($1::text[])
+      `,
+      [signerIds],
+    ),
   ]);
 
   return {
     auditEvents,
+    phones,
     email,
     envelopes,
     exportedAt: new Date().toISOString(),

@@ -54,6 +54,8 @@ type SignerChecks = {
   wantsAccessCode: boolean;
   /** Part 11 mode: what this signature means (21 CFR 11.50). */
   signatureMeaning: SignatureMeaning | null;
+  /** Mobile number that also gets the signing link by text. Empty: none. */
+  phone: string;
 };
 
 type ShellSigner = SignerChecks & {
@@ -107,6 +109,7 @@ function createSigner(
     requireEmailCode: overrides?.requireEmailCode ?? false,
     wantsAccessCode: overrides?.hasAccessCode ?? false,
     name: overrides?.name ?? "",
+    phone: overrides?.phone ?? "",
     role: overrides?.role ?? "signer",
     signatureMeaning: overrides?.signatureMeaning ?? null,
     signerId: overrides?.signerId,
@@ -186,6 +189,7 @@ function buildInitialModel(record?: DraftSignerStepData): InitialModel {
       email: signer.email,
       hasAccessCode: signer.hasAccessCode,
       name: signer.name,
+      phone: signer.phone ?? "",
       requireEmailCode: signer.requireEmailCode,
       role: signer.role,
       signatureMeaning: signer.signatureMeaning ?? null,
@@ -391,6 +395,7 @@ function buildSignerRequest(
       email: signer.email,
       id: signer.signerId,
       name: signer.name,
+      phone: signer.phone.trim() || null,
       requireEmailCode: signer.requireEmailCode,
       // Part 11 mode has no approvers (envelopes.ts).
       role: part11Mode ? "signer" : signer.role,
@@ -665,6 +670,28 @@ function SignerCard({
             </span>
           </label>
         </div>
+
+        <label className="grid auto-rows-min gap-1.5 sm:max-w-[50%]">
+          <span className="text-[0.8125rem] font-semibold text-(--secondary)">
+            Mobile for text (optional)
+          </span>
+          <input
+            aria-label={`Signer ${order} mobile number`}
+            autoComplete="tel"
+            className="field-input"
+            disabled={disabled}
+            inputMode="tel"
+            onChange={(event: ChangeEvent<HTMLInputElement>) =>
+              onChecksChange({ phone: event.target.value })
+            }
+            placeholder="(818) 555-0123"
+            type="tel"
+            value={signer.phone}
+          />
+          <span className="text-xs text-(--secondary)">
+            Also texts the signing link to this number, as well as the email.
+          </span>
+        </label>
 
         {part11Mode ? (
           <label className="grid gap-2 rounded-2xl bg-white p-4 text-sm text-(--fg) sm:p-5">

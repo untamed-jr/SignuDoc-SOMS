@@ -19,7 +19,7 @@ Sherman Oaks Medical Supplies' e-signature site, replacing DocuSign: [SignuDoc](
 
 ## Rules the owner set
 
-- **Change nothing outside `.github/`.** SignuDoc's own files stay as released, so weekly updates merge cleanly. Keep `LICENSE`, `LICENSES/`, `THIRD_PARTY_NOTICES.md` unchanged (MIT credit).
+- **Change as little outside `.github/` as possible.** The one exception is texting (README, "How it's built"): keep it to its own files plus one-line calls, so weekly updates merge cleanly. Keep `LICENSE`, `LICENSES/`, `THIRD_PARTY_NOTICES.md` unchanged (MIT credit).
 - **Every release:** follow "When you publish a release" in the README (release badge, SignuDoc badge and table, examples, notes file). Give release notes as copy-ready Markdown in a code block; save the same text in `.github/releases/v<version>.md`.
 - **Versions:** tag `v<ours>`, title `v<ours> (SignuDoc v<theirs>)`, first line of notes bold `**SOMS e-signatures v<ours> (SignuDoc v<theirs>)**`. Drop a trailing `.0` (`v1.0`, `v1.1`, `v1.0.4`). Our version moves at the same level as SignuDoc's (patch → last number, minor → middle).
 - Run Prettier on README and notes changes. Never commit secrets or customer data.
@@ -42,7 +42,7 @@ Sherman Oaks Medical Supplies' e-signature site, replacing DocuSign: [SignuDoc](
 
 ## Open items
 
-- SMS signing invitations: feature request [NYLLON-SOFTWARE/SignuDoc#299](https://github.com/NYLLON-SOFTWARE/SignuDoc/issues/299). Not built.
+- SMS signing invitations: built here (Textbelt, `TEXTBELT_API_KEY`, off without it); to be offered upstream as a PR from the fork only after it is tested live. Feature request [NYLLON-SOFTWARE/SignuDoc#299](https://github.com/NYLLON-SOFTWARE/SignuDoc/issues/299).
 - Our PDF form fix was accepted upstream in SignuDoc v0.9.7.
 - Optional: Vercel Pro ($20/mo) for business use; daily backups are off.
 - Document policy (owner's decision, keep as written in the README): customer forms currently include card and ID details; the README lists the recommended limits.

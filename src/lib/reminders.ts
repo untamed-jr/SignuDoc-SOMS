@@ -36,6 +36,7 @@ import {
   describeRequestedAction,
   subjectForSigner,
 } from "./services/signing-invitation-email.ts";
+import { textSigningLink } from "./sms.ts";
 import { findSignersSharingEmailOrNone } from "./signers-sharing-email.ts";
 import { isEmbeddedEnvelope } from "./embedding.ts";
 import { withUserEmailLegalFooter } from "./services/email-legal-footer.ts";
@@ -711,6 +712,16 @@ async function deliverReminder(
       recipient: persisted.signerEmail,
       signerId: persisted.signerId,
       template,
+    },
+    database,
+  );
+  await textSigningLink(
+    {
+      envelopeTitle: persisted.envelopeTitle,
+      kind: "reminder",
+      productName: (await getBranding()).productName,
+      signerId: persisted.signerId,
+      signingUrl: persisted.issuedLink.url,
     },
     database,
   );

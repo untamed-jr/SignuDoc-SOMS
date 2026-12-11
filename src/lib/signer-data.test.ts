@@ -430,6 +430,11 @@ function createFakePool(state: FakeDbState): pg.Pool {
       return { rowCount: 0, rows: [] };
     }
 
+    // No signer in these tests gave a mobile number (sms.ts).
+    if (normalized.includes("FROM signer_phones")) {
+      return { rowCount: 0, rows: [] };
+    }
+
     if (
       normalized.includes('source_pdf_key AS "sourcePdfKey"') &&
       normalized.includes("FROM envelopes WHERE id = ANY($1::text[])")

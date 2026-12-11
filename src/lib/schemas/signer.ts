@@ -14,6 +14,7 @@ import {
   optionalTrimmedString,
   unixTimestampSchema,
 } from "./common.ts";
+import { normalizePhone } from "../sms.ts";
 
 export const signerStatusSchema = z.enum(signerStatuses);
 export const recipientRoleSchema = z.enum(recipientRoles);
@@ -146,6 +147,27 @@ export const draftSignerSchema = z.object({
   // What the signature means, for Part 11 envelopes. Null clears it, and
   // leaving it out keeps the one already saved.
   signatureMeaning: z.enum(signatureMeanings).nullable().optional(),
+  // A mobile number that also gets the signing link by text (sms.ts),
+  // stored as E.164. Null clears it, and leaving it out keeps the saved one.
+  phone: z
+    .string()
+    .trim()
+    .max(32)
+    .transform((value, ctx) => {
+      const phone = normalizePhone(value);
+
+      if (!phone) {
+        ctx.addIssue({
+          code: "custom",
+          message: "Enter a mobile number, such as (818) 555-0123.",
+        });
+        return z.NEVER;
+      }
+
+      return phone;
+    })
+    .nullable()
+    .optional(),
 });
 
 export const signerListSchema = z
