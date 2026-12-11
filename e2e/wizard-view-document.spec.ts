@@ -101,7 +101,7 @@ test("a sender opens the document while it is out for signature, and after voidi
     await expect(viewButton).toHaveAttribute("rel", /noopener/);
 
     const thumbnailLink = page.getByRole("link", {
-      name: `View ${TITLE} (opens in a new tab)`,
+      name: `View ${TITLE} (opens in a new window or tab)`,
     });
 
     await expect(thumbnailLink).toBeVisible();

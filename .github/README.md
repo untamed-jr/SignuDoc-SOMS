@@ -77,7 +77,7 @@ Sherman Oaks Medical Supplies sells to private, cash-pay customers (card, check 
 3. Drag fields onto the page (signature, initials, date, name, text, checkbox, dropdown) and assign each one to a signer.
 4. Check the document against the rules above, then **Send**.
 5. Follow it on the dashboard. Reminders go out automatically. Void it, send a reminder or correct a signer's email from the envelope page.
-6. When everyone has signed, each person gets the sealed PDF and audit certificate by email. On the envelope page, **View signed PDF** opens it in the browser, and **Download signed PDF** saves it. **View document** and **View signed PDF** open in a new window; each person can switch to a new tab under **Settings**, **Opening documents** (saved per browser).
+6. When everyone has signed, each person gets the sealed PDF and audit certificate by email. On the envelope page, **View signed PDF** opens it in the browser, and **Download signed PDF** saves it. **View document**, **View signed PDF** and clicking the document's thumbnail open it in a new window; each person can switch to a new tab under **Settings**, **Opening documents** (saved per browser).
 7. To correct a document already sent: **Void envelope**, then **Copy to new draft** (same PDF, signers, fields and mobile numbers), make the changes, and send again. Anyone who already signed signs the corrected version.
 
 For documents you send every week, open a finished envelope and choose **Save as template**.
