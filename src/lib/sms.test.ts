@@ -146,3 +146,26 @@ test("texts a signer's link only when they have a number and a key is set", asyn
   );
   assert.equal(calls.length, 1);
 });
+
+test("a refusal is logged without the key Textbelt quotes in it", async () => {
+  const logged: string[] = [];
+  const warn = console.warn;
+  console.warn = (message: string) => logged.push(message);
+
+  try {
+    await sendSms("+18185550123", "hi", {
+      env: withKey,
+      fetchImpl: fakeFetch({
+        error:
+          "URLs are limited to verified accounts. Go to https://textbelt.com/whitelist?key=test-key",
+        success: false,
+      }),
+    });
+  } finally {
+    console.warn = warn;
+  }
+
+  assert.equal(logged.length, 1);
+  assert.doesNotMatch(logged[0]!, /test-key/);
+  assert.match(logged[0]!, /whitelist\?key=\[key\]/);
+});
