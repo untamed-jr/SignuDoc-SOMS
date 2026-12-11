@@ -147,6 +147,7 @@ export async function sendSms(
     } | null;
 
     if (payload?.success === true) {
+      console.info(`[sms] Texted ${maskPhone(phone)}.`);
       return true;
     }
 

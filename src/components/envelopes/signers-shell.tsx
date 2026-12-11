@@ -452,6 +452,7 @@ function SignerCard({
   previousStepLabel,
   showStep,
   signer,
+  smsEnabled = false,
   step,
   stepSize,
 }: {
@@ -461,6 +462,8 @@ function SignerCard({
   previousStepLabel: string | null;
   /** Some signers share a step, so every card says which step it is in. */
   showStep: boolean;
+  /** Texts are configured, so a mobile number can be given. */
+  smsEnabled?: boolean;
   /** This signer's step of the signing order. */
   step: number;
   /** How many signers are in that step. */
@@ -671,27 +674,29 @@ function SignerCard({
           </label>
         </div>
 
-        <label className="grid auto-rows-min gap-1.5 sm:max-w-[50%]">
-          <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-            Mobile for text (optional)
-          </span>
-          <input
-            aria-label={`Signer ${order} mobile number`}
-            autoComplete="tel"
-            className="field-input"
-            disabled={disabled}
-            inputMode="tel"
-            onChange={(event: ChangeEvent<HTMLInputElement>) =>
-              onChecksChange({ phone: event.target.value })
-            }
-            placeholder="(818) 555-0123"
-            type="tel"
-            value={signer.phone}
-          />
-          <span className="text-xs text-(--secondary)">
-            Also texts the signing link to this number, as well as the email.
-          </span>
-        </label>
+        {smsEnabled ? (
+          <label className="grid auto-rows-min gap-1.5 sm:max-w-[50%]">
+            <span className="text-[0.8125rem] font-semibold text-(--secondary)">
+              Mobile for text (optional)
+            </span>
+            <input
+              aria-label={`Signer ${order} mobile number`}
+              autoComplete="tel"
+              className="field-input"
+              disabled={disabled}
+              inputMode="tel"
+              onChange={(event: ChangeEvent<HTMLInputElement>) =>
+                onChecksChange({ phone: event.target.value })
+              }
+              placeholder="(818) 555-0123"
+              type="tel"
+              value={signer.phone}
+            />
+            <span className="text-xs text-(--secondary)">
+              Also texts the signing link to this number, as well as the email.
+            </span>
+          </label>
+        ) : null}
 
         {part11Mode ? (
           <label className="grid gap-2 rounded-2xl bg-white p-4 text-sm text-(--fg) sm:p-5">
@@ -1267,6 +1272,7 @@ export function SignersShell({
                     handleSignerTogetherChange(signer.localId, together)
                   }
                   part11Mode={part11Mode}
+                  smsEnabled={record?.smsEnabled ?? false}
                   previousStepLabel={describeStep(
                     (signingSteps[index] ?? 1) - 1,
                   )}

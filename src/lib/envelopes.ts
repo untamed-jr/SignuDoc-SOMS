@@ -99,6 +99,7 @@ import { withUserEmailLegalFooter } from "./services/email-legal-footer.ts";
 import { buildSigningInvitationEmail } from "./services/signing-invitation-email.ts";
 import {
   copySignerPhones,
+  isSmsConfigured,
   listSignerPhones,
   saveSignerPhones,
   textSigningLink,
@@ -448,6 +449,8 @@ export type DraftSignerStepData = {
   /** Part 11 mode is on, so each signer needs a meaning and an account. */
   part11Mode?: boolean;
   signers: readonly DraftSignerStepSigner[];
+  /** Texts are configured (sms.ts), so signers can be given a mobile. */
+  smsEnabled?: boolean;
   status: EnvelopeRecord["status"];
 };
 
@@ -2451,6 +2454,7 @@ export async function getDraftSignerStepDataForUser(
         step: signingStepOf(signer),
       }),
     ),
+    smsEnabled: isSmsConfigured(),
     status: envelope.status,
   };
 }
