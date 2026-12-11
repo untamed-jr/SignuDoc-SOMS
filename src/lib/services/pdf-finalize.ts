@@ -2608,18 +2608,26 @@ export async function renderFinalizedEnvelopePdf(
   const stampedFields = input.fields
     .filter(shouldStampField)
     .sort((left, right) => left.page - right.page || left.y - right.y);
-  // Part 11: the signer's name, the time and the meaning, printed beside
-  // each of their signatures (21 CFR 11.50).
+  // Printed under each signature: the envelope ID, which ties the signature
+  // to its certificate and the Verify page, and in Part 11 mode also the
+  // signer's name, the time and the meaning (21 CFR 11.50).
   const manifestations = new Map<string, string>();
 
-  if (input.envelope.part11) {
-    for (const signer of input.signers) {
-      const text = signer.id ? buildSignatureManifestation(signer) : null;
-
-      if (text && signer.id) {
-        manifestations.set(signer.id, text);
-      }
+  for (const signer of input.signers) {
+    if (!signer.id) {
+      continue;
     }
+
+    const part11Text = input.envelope.part11
+      ? buildSignatureManifestation(signer)
+      : null;
+
+    manifestations.set(
+      signer.id,
+      [part11Text, `Envelope ID: ${input.envelope.id}`]
+        .filter(Boolean)
+        .join(" | "),
+    );
   }
   // The signed document embeds glyphs for the stamped values only. The
   // certificate's wording is added when the audit trail is appended to it.
