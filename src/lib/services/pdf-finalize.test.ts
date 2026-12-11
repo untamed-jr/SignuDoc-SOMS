@@ -1275,6 +1275,8 @@ function assertNoPairwiseOverlap(
 
 async function renderPart11Scenario(input: {
   extraFields?: FieldRecord[];
+  /** Off renders an ordinary envelope with the same signatures. */
+  part11?: boolean;
   signatures: Array<{
     height?: number;
     id: string;
@@ -1291,7 +1293,7 @@ async function renderPart11Scenario(input: {
   const envelope: EnvelopeRecord = {
     ...fixture.envelope,
     completedAt: signedAt,
-    part11: true,
+    part11: input.part11 ?? true,
   };
   const signers: SignerRecord[] = input.signatures.map((entry, index) => ({
     createdAt: signedAt - 500,
@@ -1646,14 +1648,35 @@ test("separate-row Part 11 signatures keep clean single-line manifestations", as
 
   assert.ok(
     texts.includes(
-      `Signed by ${alice} | 2026-11-22 14:30:00 UTC | Meaning: Approval`,
+      `Signed by ${alice} | 2026-11-22 14:30:00 UTC | Meaning: Approval | Envelope ID: envelope-1`,
     ),
   );
   assert.ok(
     texts.includes(
-      `Signed by ${bob} | 2026-11-22 14:30:00 UTC | Meaning: Review`,
+      `Signed by ${bob} | 2026-11-22 14:30:00 UTC | Meaning: Review | Envelope ID: envelope-1`,
     ),
   );
+});
+
+test("an ordinary envelope prints its envelope ID under each signature", async () => {
+  const items = await renderPart11Scenario({
+    part11: false,
+    signatures: [
+      {
+        id: "sig-plain",
+        meaning: "approval",
+        name: "Riley Example",
+        width: 0.3,
+        x: 0.1,
+        y: 0.5,
+      },
+    ],
+  });
+  const texts = items
+    .filter((item) => item.height <= 7)
+    .map((item) => item.text);
+
+  assert.deepEqual(texts, ["Envelope ID: envelope-1"]);
 });
 
 test("staggered Part 11 signatures and adjacent date fields do not collide with manifestations", async () => {

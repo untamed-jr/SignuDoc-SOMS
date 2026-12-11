@@ -98,10 +98,11 @@ For documents you send every week, open a finished envelope and choose **Save as
 
 The free plans carry about 250 documents a month, well above our roughly 100. They never bill for going over; they pause until the month resets. Resend's free plan also has a limit of **100 emails a day**, and a two-signer document uses about five. Vercel limits its Hobby plan to non-commercial use, so the long-term plan for a business is **Vercel Pro at $20 a month**.
 
-Besides `.github/` (this README, the logos in `.github/assets/` and the release notes in `.github/releases/`), this repository adds two features to SignuDoc:
+Besides `.github/` (this README, the logos in `.github/assets/` and the release notes in `.github/releases/`), this repository adds a few features to SignuDoc:
 
 - **Signing links by text message** through Textbelt. New files: `src/lib/sms.ts` (with `sms.test.ts` and `sms.dbtest.ts`) and `db/migrations/20261211120000_signer_phones.sql` (a `signer_phones` table). One-line calls to `textSigningLink(...)` after each invitation and reminder email in `src/lib/envelopes.ts`, `src/lib/signing.ts` and `src/lib/reminders.ts`; the optional `phone` in `src/lib/schemas/signer.ts`; the mobile field in `src/components/envelopes/signers-shell.tsx`; and numbers in the signer data export (`src/lib/signer-data.ts`).
 - **View signed PDF** on a completed envelope: `?view=1` on `src/app/api/envelopes/[id]/download/route.ts` opens the file in the browser (`inline` in `src/lib/download-response.ts`, tested in `download-response.test.ts`), and the button in `src/components/envelopes/envelope-detail-shell.tsx`. Offered to SignuDoc as a pull request; drop this change once they ship it.
+- **Envelope ID under each signature** in the signed PDF, as DocuSign prints it, tying each signature to its audit certificate and the Verify page: `src/lib/services/pdf-finalize.ts` adds it to the text printed under signatures (the same placement Part 11 mode uses), tested in `pdf-finalize.test.ts`.
 
 We contributed one fix back to SignuDoc: filled-in PDF forms now keep their values when sealed ([NYLLON-SOFTWARE/SignuDoc v0.9.7](https://github.com/NYLLON-SOFTWARE/SignuDoc/releases/tag/v0.9.7)).
 
