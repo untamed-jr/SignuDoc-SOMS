@@ -92,6 +92,7 @@ For documents you send every week, open a finished envelope and choose **Save as
 | Database | Neon Postgres                                                                                  | Free  |
 | Files    | Private Vercel Blob store (PDFs are never publicly reachable)                                  | Free  |
 | Email    | Resend, sending from `notifications@sign.shermanoaksmedical.com`                               | Free  |
+| Texts    | Textbelt (`TEXTBELT_API_KEY`), off without the key                                             | Paid  |
 | DNS      | Cloudflare (`sign.shermanoaksmedical.com`)                                                     | —     |
 
 The free plans carry about 250 documents a month, well above our roughly 100. They never bill for going over; they pause until the month resets. Resend's free plan also has a limit of **100 emails a day**, and a two-signer document uses about five. Vercel limits its Hobby plan to non-commercial use, so the long-term plan for a business is **Vercel Pro at $20 a month**.
@@ -131,7 +132,8 @@ Our version numbers drop a third digit that is 0: `v1.0`, `v1.1`, `v2.0`, but `v
 2. Bump the **release badge** at the top of this README to the new version and link it to the new tag.
 3. If SignuDoc's version changed: bump the **SignuDoc badge** and the version in the **How it's built** table.
 4. Point the **examples in the table above** at the new release.
-5. Commit to `main`, then on GitHub create the tag on `main` with the title format above and paste the notes file.
+5. If the release adds or changes a feature, describe it in this README too: how staff use it (**Using the site**), what it runs on (**How it's built**) and which files it changes.
+6. Commit to `main`, then on GitHub create the tag on `main` with the title format above and paste the notes file.
 
 ## Help
 

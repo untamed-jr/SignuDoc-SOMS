@@ -20,6 +20,7 @@ Sherman Oaks Medical Supplies' e-signature site, replacing DocuSign: [SignuDoc](
 ## Rules the owner set
 
 - **Change as little outside `.github/` as possible.** The one exception is texting (README, "How it's built"): keep it to its own files plus one-line calls, so weekly updates merge cleanly. Keep `LICENSE`, `LICENSES/`, `THIRD_PARTY_NOTICES.md` unchanged (MIT credit).
+- **Always keep the README current:** every new or changed feature is described in `.github/README.md` (staff steps, "How it's built", files changed) and in this handoff, in the same change.
 - **Every release:** follow "When you publish a release" in the README (release badge, SignuDoc badge and table, examples, notes file). Give release notes as copy-ready Markdown in a code block; save the same text in `.github/releases/v<version>.md`.
 - **Versions:** tag `v<ours>`, title `v<ours> (SignuDoc v<theirs>)`, first line of notes bold `**SOMS e-signatures v<ours> (SignuDoc v<theirs>)**`. Drop a trailing `.0` (`v1.0`, `v1.1`, `v1.0.4`). Our version moves at the same level as SignuDoc's (patch → last number, minor → middle).
 - Run Prettier on README and notes changes. Never commit secrets or customer data.
