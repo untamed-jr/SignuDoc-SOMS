@@ -88,6 +88,8 @@ export const auditEventTypes = [
   "declined",
   "reminded_manual",
   "email_sent",
+  "text_sent",
+  "text_failed",
   "completed",
   "voided",
   "deadline_changed",

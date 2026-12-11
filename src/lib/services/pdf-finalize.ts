@@ -2311,6 +2311,30 @@ function describeEventEvidence(event: AuditEventRecord): string[] {
     );
   }
 
+  if (event.event === "text_sent" || event.event === "text_failed") {
+    const recipient =
+      typeof metadata.recipient === "string" ? metadata.recipient : null;
+    const kind =
+      typeof metadata.template === "string" ? metadata.template : null;
+    const messageId =
+      typeof metadata.messageId === "string" ? metadata.messageId : null;
+    const error = typeof metadata.error === "string" ? metadata.error : null;
+
+    details.push(
+      [
+        kind ? `text ${kind.replaceAll("_", " ")}` : "text message",
+        recipient ? `to ${recipient}` : null,
+        event.event === "text_sent"
+          ? messageId
+            ? `accepted by Textbelt as ${messageId}`
+            : "accepted by Textbelt"
+          : `not accepted by Textbelt${error ? `: ${error}` : ""}`,
+      ]
+        .filter(Boolean)
+        .join(" "),
+    );
+  }
+
   if (event.event === "signer_corrected") {
     details.push(describeSignerCorrectedEvent(metadata));
   }

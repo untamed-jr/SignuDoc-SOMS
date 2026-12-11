@@ -717,6 +717,7 @@ async function deliverReminder(
   );
   await textSigningLink(
     {
+      envelopeId: persisted.envelopeId,
       envelopeTitle: persisted.envelopeTitle,
       kind: "reminder",
       productName: (await getBranding()).productName,

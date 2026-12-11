@@ -33,6 +33,7 @@ function fakeDatabase(phone: string | null): DbExecutor {
 }
 
 const invitation = {
+  envelopeId: "envelope-1",
   envelopeTitle: "Rental agreement",
   kind: "invitation" as const,
   productName: "Sherman Oaks Medical Supplies",
@@ -79,27 +80,33 @@ test("sends through Textbelt only with a key, and reports its answer", async () 
   const calls: { body: string }[] = [];
 
   assert.equal(
-    await sendSms("+18185550123", "hi", {
-      env: withKey,
-      fetchImpl: fakeFetch({ success: true }, calls),
-    }),
+    (
+      await sendSms("+18185550123", "hi", {
+        env: withKey,
+        fetchImpl: fakeFetch({ success: true }, calls),
+      })
+    ).accepted,
     true,
   );
   assert.match(calls[0]!.body, /phone=%2B18185550123/);
   assert.match(calls[0]!.body, /key=test-key/);
 
   assert.equal(
-    await sendSms("+18185550123", "hi", {
-      env: withKey,
-      fetchImpl: fakeFetch({ success: false, error: "Out of quota" }),
-    }),
+    (
+      await sendSms("+18185550123", "hi", {
+        env: withKey,
+        fetchImpl: fakeFetch({ success: false, error: "Out of quota" }),
+      })
+    ).accepted,
     false,
   );
   assert.equal(
-    await sendSms("+18185550123", "hi", {
-      env: withoutKey,
-      fetchImpl: fakeFetch({ success: true }, calls),
-    }),
+    (
+      await sendSms("+18185550123", "hi", {
+        env: withoutKey,
+        fetchImpl: fakeFetch({ success: true }, calls),
+      })
+    ).accepted,
     false,
   );
   // Without a key nothing reaches Textbelt.
@@ -112,7 +119,8 @@ test("a network failure is reported, not thrown", async () => {
   }) as typeof fetch;
 
   assert.equal(
-    await sendSms("+18185550123", "hi", { env: withKey, fetchImpl: failing }),
+    (await sendSms("+18185550123", "hi", { env: withKey, fetchImpl: failing }))
+      .accepted,
     false,
   );
 });

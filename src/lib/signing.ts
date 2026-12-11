@@ -3172,6 +3172,7 @@ async function submitSigningOnce(
           );
           await textSigningLink(
             {
+              envelopeId: context.envelope.id,
               envelopeTitle: context.envelope.title,
               kind: "invitation",
               productName: (await getBranding()).productName,

@@ -6,6 +6,11 @@ import type pg from "pg";
 
 import { openTestDatabase } from "./db/test-database.ts";
 import {
+  listAuditEventsForEnvelope,
+  verifyAuditChain,
+} from "./services/audit.ts";
+import { textSigningLink } from "./sms.ts";
+import {
   getDraftSignerStepDataForUser,
   replaceDraftEnvelopeSigners,
 } from "./envelopes.ts";
@@ -113,4 +118,57 @@ test("a draft's signers keep, change and clear their mobile numbers", async () =
     [[ids.Riley, ids.Sam]],
   );
   assert.equal(left.rows[0].n, 0);
+});
+
+test("each text, accepted or refused, is recorded in the audit chain", async () => {
+  const { envelopeId, userId } = await createDraft();
+  const saved = await replaceDraftEnvelopeSigners(
+    userId,
+    envelopeId,
+    {
+      signers: [
+        { email: "riley@example.test", name: "Riley", phone: "(818) 555-0123" },
+      ],
+    },
+    database,
+  );
+  const signerId = saved.signers[0]!.id;
+  const env = { TEXTBELT_API_KEY: "k" } as unknown as NodeJS.ProcessEnv;
+  const input = {
+    envelopeId,
+    envelopeTitle: "Lease",
+    kind: "invitation" as const,
+    productName: "Sherman Oaks Medical Supplies",
+    signerId,
+    signingUrl: "https://sign.example.test/sign/x",
+  };
+  const reply = (body: unknown) =>
+    (async () => new Response(JSON.stringify(body))) as typeof fetch;
+
+  await textSigningLink(input, database, {
+    env,
+    fetchImpl: reply({ success: true, textId: "tb-123" }),
+  });
+  await textSigningLink({ ...input, kind: "reminder" }, database, {
+    env,
+    fetchImpl: reply({
+      success: false,
+      error: "URLs need a verified account k",
+    }),
+  });
+
+  const events = (
+    await listAuditEventsForEnvelope(envelopeId, database)
+  ).filter((event) => event.event.startsWith("text_"));
+
+  assert.deepEqual(
+    events.map((event) => event.event),
+    ["text_sent", "text_failed"],
+  );
+  assert.equal(events[0]!.metadata?.recipient, "+18185550123");
+  assert.equal(events[0]!.metadata?.messageId, "tb-123");
+  assert.equal(events[0]!.metadata?.template, "signing_invitation");
+  assert.equal(events[1]!.metadata?.template, "signing_reminder");
+  assert.match(String(events[1]!.metadata?.error), /verified account/);
+  assert.equal((await verifyAuditChain(envelopeId, database)).ok, true);
 });
