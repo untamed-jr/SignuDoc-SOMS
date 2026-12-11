@@ -704,6 +704,18 @@ export function EnvelopeDetailShell({
             {activeRecord.status === "completed" ? (
               <>
                 <ShellButton
+                  href={`/api/envelopes/${encodeURIComponent(envelopeId)}/download?type=signed&view=1`}
+                  inNewTab
+                  variant="secondary"
+                >
+                  <FileTextIcon
+                    aria-hidden="true"
+                    className="size-[1.125rem]"
+                    strokeWidth={2.2}
+                  />
+                  View signed PDF
+                </ShellButton>
+                <ShellButton
                   onClick={() => handleDownload("evidence")}
                   variant="secondary"
                 >

@@ -10,6 +10,8 @@ import {
 } from "./services/storage.ts";
 
 type CreateDownloadResponseOptions = {
+  /** Open in the browser's PDF viewer instead of saving the file. */
+  inline?: boolean;
   storageService?: StorageService;
 };
 
@@ -20,11 +22,14 @@ type CreateDownloadResponseOptions = {
  */
 export async function createDownloadResponse(
   download: EnvelopeDownloadResult,
-  { storageService }: CreateDownloadResponseOptions = {},
+  { inline = false, storageService }: CreateDownloadResponseOptions = {},
 ): Promise<Response> {
   const headers = new Headers({
     "cache-control": "private, no-store",
-    "content-disposition": buildContentDisposition(download.fileName),
+    "content-disposition": buildContentDisposition(
+      download.fileName,
+      inline ? "inline" : "attachment",
+    ),
     "content-type": download.contentType,
     "x-content-type-options": "nosniff",
   });

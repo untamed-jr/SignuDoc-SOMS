@@ -78,7 +78,10 @@ export async function GET(
       });
     }
 
-    return await createDownloadResponse(download);
+    // ?view=1 opens the file in the browser instead of saving it.
+    return await createDownloadResponse(download, {
+      inline: new URL(request.url).searchParams.get("view") === "1",
+    });
   } catch (error) {
     if (error instanceof ZodError) {
       const issue = error.issues[0];
