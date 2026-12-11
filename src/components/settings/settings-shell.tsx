@@ -6,6 +6,7 @@ import { useBranding } from "@/components/layout/branding-provider";
 import { FieldShell, ShellButton } from "@/components/shared/form-shell";
 import { PageHeader } from "@/components/shared/page-header";
 import { SessionsPanel } from "@/components/settings/sessions-panel";
+import { ViewingPanel } from "@/components/settings/viewing-panel";
 import { TwoFactorPanel } from "@/components/settings/two-factor-panel";
 import {
   Dialog,
@@ -688,6 +689,7 @@ export function SettingsShell({
           />
 
           <SessionsPanel />
+          <ViewingPanel />
 
           <div className="panel p-6 sm:p-8">
             <div className="space-y-5">

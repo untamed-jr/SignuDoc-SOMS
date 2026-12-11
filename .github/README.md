@@ -77,7 +77,7 @@ Sherman Oaks Medical Supplies sells to private, cash-pay customers (card, check 
 3. Drag fields onto the page (signature, initials, date, name, text, checkbox, dropdown) and assign each one to a signer.
 4. Check the document against the rules above, then **Send**.
 5. Follow it on the dashboard. Reminders go out automatically. Void it, send a reminder or correct a signer's email from the envelope page.
-6. When everyone has signed, each person gets the sealed PDF and audit certificate by email. On the envelope page, **View signed PDF** opens it in the browser, and **Download signed PDF** saves it.
+6. When everyone has signed, each person gets the sealed PDF and audit certificate by email. On the envelope page, **View signed PDF** opens it in the browser, and **Download signed PDF** saves it. **View document** and **View signed PDF** open in a new window; each person can switch to a new tab under **Settings**, **Opening documents** (saved per browser).
 7. To correct a document already sent: **Void envelope**, then **Copy to new draft** (same PDF, signers, fields and mobile numbers), make the changes, and send again. Anyone who already signed signs the corrected version.
 
 For documents you send every week, open a finished envelope and choose **Save as template**.
@@ -103,6 +103,7 @@ Besides `.github/` (this README, the logos in `.github/assets/` and the release 
 - **Signing links by text message** through Textbelt. New files: `src/lib/sms.ts` (with `sms.test.ts` and `sms.dbtest.ts`) and `db/migrations/20261211120000_signer_phones.sql` (a `signer_phones` table). One-line calls to `textSigningLink(...)` after each invitation and reminder email in `src/lib/envelopes.ts`, `src/lib/signing.ts` and `src/lib/reminders.ts`; the optional `phone` in `src/lib/schemas/signer.ts`; the mobile field in `src/components/envelopes/signers-shell.tsx`; and numbers in the signer data export (`src/lib/signer-data.ts`).
 - **View signed PDF** on a completed envelope: `?view=1` on `src/app/api/envelopes/[id]/download/route.ts` opens the file in the browser (`inline` in `src/lib/download-response.ts`, tested in `download-response.test.ts`), and the button in `src/components/envelopes/envelope-detail-shell.tsx`. Offered to SignuDoc as a pull request; drop this change once they ship it.
 - **Envelope ID under each signature** in the signed PDF, as DocuSign prints it, tying each signature to its audit certificate and the Verify page: `src/lib/services/pdf-finalize.ts` adds it to the text printed under signatures (the same placement Part 11 mode uses), tested in `pdf-finalize.test.ts`.
+- **Open documents in a new window or tab**: `src/lib/view-preference.ts` (tested in `view-preference.test.ts`), the **Opening documents** panel in `src/components/settings/viewing-panel.tsx` (added in `settings-shell.tsx`), and a `followsViewPreference` option on `ShellButton` in `src/components/shared/form-shell.tsx`, used by both view buttons in `envelope-detail-shell.tsx`.
 
 We contributed one fix back to SignuDoc: filled-in PDF forms now keep their values when sealed ([NYLLON-SOFTWARE/SignuDoc v0.9.7](https://github.com/NYLLON-SOFTWARE/SignuDoc/releases/tag/v0.9.7)).
 

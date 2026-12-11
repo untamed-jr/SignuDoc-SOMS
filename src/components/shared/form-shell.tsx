@@ -10,6 +10,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { openInWindowIfPreferred } from "@/lib/view-preference";
 
 type FieldShellProps = {
   autoComplete?: string;
@@ -49,6 +50,11 @@ type ShellButtonProps = {
    * of this app (a file served by an API route, say).
    */
   inNewTab?: boolean;
+  /**
+   * With `inNewTab`: open it as a separate window instead when that is the
+   * person's choice in Settings (view-preference.ts).
+   */
+  followsViewPreference?: boolean;
   loading?: boolean;
   onClick?: () => void;
   type?: "button" | "submit";
@@ -141,6 +147,7 @@ export function ShellButton({
   disabled = false,
   href,
   inNewTab = false,
+  followsViewPreference = false,
   loading = false,
   onClick,
   type = "button",
@@ -166,7 +173,22 @@ export function ShellButton({
   if (href && inNewTab && !disabled && !loading) {
     return (
       <Button asChild className={shellButtonClassName} variant={buttonVariant}>
-        <a href={href} rel="noopener noreferrer" target="_blank">
+        <a
+          href={href}
+          // Only set by client components: a handler cannot be passed from
+          // the server.
+          onClick={
+            followsViewPreference
+              ? (event) => {
+                  if (openInWindowIfPreferred(href, event)) {
+                    event.preventDefault();
+                  }
+                }
+              : undefined
+          }
+          rel="noopener noreferrer"
+          target="_blank"
+        >
           {children}
         </a>
       </Button>

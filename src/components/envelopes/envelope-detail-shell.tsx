@@ -659,7 +659,12 @@ export function EnvelopeDetailShell({
 
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:justify-end">
             {documentUrl ? (
-              <ShellButton href={documentUrl} inNewTab variant="secondary">
+              <ShellButton
+                followsViewPreference
+                href={documentUrl}
+                inNewTab
+                variant="secondary"
+              >
                 <FileTextIcon
                   aria-hidden="true"
                   className="size-[1.125rem]"
@@ -704,6 +709,7 @@ export function EnvelopeDetailShell({
             {activeRecord.status === "completed" ? (
               <>
                 <ShellButton
+                  followsViewPreference
                   href={`/api/envelopes/${encodeURIComponent(envelopeId)}/download?type=signed&view=1`}
                   inNewTab
                   variant="secondary"
