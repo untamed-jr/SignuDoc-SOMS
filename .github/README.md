@@ -77,7 +77,8 @@ Sherman Oaks Medical Supplies sells to private, cash-pay customers (card, check 
 3. Drag fields onto the page (signature, initials, date, name, text, checkbox, dropdown) and assign each one to a signer.
 4. Check the document against the rules above, then **Send**.
 5. Follow it on the dashboard. Reminders go out automatically. Void it, send a reminder or correct a signer's email from the envelope page.
-6. When everyone has signed, each person gets the sealed PDF and audit certificate by email. It's also on the dashboard.
+6. When everyone has signed, each person gets the sealed PDF and audit certificate by email. On the envelope page, **View signed PDF** opens it in the browser, and **Download signed PDF** saves it.
+7. To correct a document already sent: **Void envelope**, then **Copy to new draft** (same PDF, signers, fields and mobile numbers), make the changes, and send again. Anyone who already signed signs the corrected version.
 
 For documents you send every week, open a finished envelope and choose **Save as template**.
 
@@ -97,9 +98,10 @@ For documents you send every week, open a finished envelope and choose **Save as
 
 The free plans carry about 250 documents a month, well above our roughly 100. They never bill for going over; they pause until the month resets. Resend's free plan also has a limit of **100 emails a day**, and a two-signer document uses about five. Vercel limits its Hobby plan to non-commercial use, so the long-term plan for a business is **Vercel Pro at $20 a month**.
 
-Besides `.github/` (this README, the logos in `.github/assets/` and the release notes in `.github/releases/`), this repository adds one feature to SignuDoc:
+Besides `.github/` (this README, the logos in `.github/assets/` and the release notes in `.github/releases/`), this repository adds two features to SignuDoc:
 
-- **Signing links by text message** through Textbelt. New files: `src/lib/sms.ts` (with `sms.test.ts` and `sms.dbtest.ts`) and `db/migrations/20261211120000_signer_phones.sql` (a `signer_phones` table). One-line calls to `textSigningLink(...)` after each invitation and reminder email in `src/lib/envelopes.ts`, `src/lib/signing.ts` and `src/lib/reminders.ts`; the optional `phone` in `src/lib/schemas/signer.ts`; the mobile field in `src/components/envelopes/signers-shell.tsx`; and numbers in the signer data export (`src/lib/signer-data.ts`). Offered to SignuDoc as a pull request; drop this change once they ship it.
+- **Signing links by text message** through Textbelt. New files: `src/lib/sms.ts` (with `sms.test.ts` and `sms.dbtest.ts`) and `db/migrations/20261211120000_signer_phones.sql` (a `signer_phones` table). One-line calls to `textSigningLink(...)` after each invitation and reminder email in `src/lib/envelopes.ts`, `src/lib/signing.ts` and `src/lib/reminders.ts`; the optional `phone` in `src/lib/schemas/signer.ts`; the mobile field in `src/components/envelopes/signers-shell.tsx`; and numbers in the signer data export (`src/lib/signer-data.ts`).
+- **View signed PDF** on a completed envelope: `?view=1` on `src/app/api/envelopes/[id]/download/route.ts` opens the file in the browser (`inline` in `src/lib/download-response.ts`, tested in `download-response.test.ts`), and the button in `src/components/envelopes/envelope-detail-shell.tsx`. Offered to SignuDoc as a pull request; drop this change once they ship it.
 
 We contributed one fix back to SignuDoc: filled-in PDF forms now keep their values when sealed ([NYLLON-SOFTWARE/SignuDoc v0.9.7](https://github.com/NYLLON-SOFTWARE/SignuDoc/releases/tag/v0.9.7)).
 
