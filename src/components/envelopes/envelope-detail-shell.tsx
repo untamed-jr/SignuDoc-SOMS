@@ -46,6 +46,7 @@ import {
   ENVELOPE_REMINDER_DAY_OPTIONS,
 } from "@/lib/types/domain";
 import { getSignerPalette } from "./signer-palette";
+import { openInWindowIfPreferred } from "@/lib/view-preference";
 
 /** A finished envelope an administrator has scheduled to be deleted. */
 export type EnvelopeDeletionNotice = {
@@ -289,6 +290,11 @@ export function EnvelopeDetailShell({
     activeRecord.status === "voided"
       ? `/api/envelopes/${encodeURIComponent(envelopeId)}/document`
       : null;
+  // The thumbnail opens what the View button beside it opens.
+  const thumbnailUrl =
+    activeRecord.status === "completed"
+      ? `/api/envelopes/${encodeURIComponent(envelopeId)}/download?type=signed&view=1`
+      : documentUrl;
   const activeSigner =
     activeRecord.status === "sent"
       ? activeRecord.signers.find((signer) => signer.status === "waiting")
@@ -598,11 +604,16 @@ export function EnvelopeDetailShell({
 
         <div className="mt-5 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex min-w-0 items-center gap-5">
-            {documentUrl ? (
+            {thumbnailUrl ? (
               <a
-                aria-label={`View ${activeRecord.title} (opens in a new tab)`}
+                aria-label={`View ${activeRecord.title} (opens in a new window or tab)`}
                 className="hidden h-28 shrink-0 items-center justify-center rounded-2xl bg-(--surface) px-4 py-3 outline-none transition hover:bg-(--surface-strong) focus-visible:ring-3 focus-visible:ring-ring/50 sm:flex"
-                href={documentUrl}
+                href={thumbnailUrl}
+                onClick={(event) => {
+                  if (openInWindowIfPreferred(thumbnailUrl, event)) {
+                    event.preventDefault();
+                  }
+                }}
                 rel="noopener noreferrer"
                 target="_blank"
               >
