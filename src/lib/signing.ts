@@ -83,6 +83,7 @@ import {
   buildSigningInvitationEmail,
   subjectForSigner,
 } from "./services/signing-invitation-email.ts";
+import { textSigningLink } from "./sms.ts";
 import { findSignersSharingEmailOrNone } from "./signers-sharing-email.ts";
 import { readEmbedEvidence } from "./embedding.ts";
 import { issueSigningLink } from "./services/signing-links.ts";
@@ -3166,6 +3167,16 @@ async function submitSigningOnce(
               recipient: nextSignerDelivery.email,
               signerId: nextSignerDelivery.id,
               template: "signing_invitation",
+            },
+            database,
+          );
+          await textSigningLink(
+            {
+              envelopeTitle: context.envelope.title,
+              kind: "invitation",
+              productName: (await getBranding()).productName,
+              signerId: nextSignerDelivery.id,
+              signingUrl: nextSignerDelivery.url,
             },
             database,
           );

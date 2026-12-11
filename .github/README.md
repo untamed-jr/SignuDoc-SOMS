@@ -81,20 +81,24 @@ Sherman Oaks Medical Supplies sells to private, cash-pay customers (card, check 
 
 For documents you send every week, open a finished envelope and choose **Save as template**.
 
+**Texting the signing link.** On **Add signers**, fill in **Mobile for text (optional)** and the customer gets the signing link by text as well as by email, with reminders the same way. Every signer still needs an email address. Texts go through [Textbelt](https://textbelt.com) and only once the `TEXTBELT_API_KEY` setting exists in Vercel; each text uses one Textbelt credit, automatic reminders included.
+
 ## How it's built
 
-| Part     | Service                                                                              | Plan  |
-| -------- | ------------------------------------------------------------------------------------ | ----- |
-| App      | [SignuDoc](https://github.com/NYLLON-SOFTWARE/SignuDoc) v0.9.7 (Next.js), unmodified | MIT   |
-| Hosting  | Vercel project `signudoc-soms`, deploying `main` to production                       | Hobby |
-| Database | Neon Postgres                                                                        | Free  |
-| Files    | Private Vercel Blob store (PDFs are never publicly reachable)                        | Free  |
-| Email    | Resend, sending from `notifications@sign.shermanoaksmedical.com`                     | Free  |
-| DNS      | Cloudflare (`sign.shermanoaksmedical.com`)                                           | —     |
+| Part     | Service                                                                                        | Plan  |
+| -------- | ---------------------------------------------------------------------------------------------- | ----- |
+| App      | [SignuDoc](https://github.com/NYLLON-SOFTWARE/SignuDoc) v0.9.7 (Next.js), plus texting (below) | MIT   |
+| Hosting  | Vercel project `signudoc-soms`, deploying `main` to production                                 | Hobby |
+| Database | Neon Postgres                                                                                  | Free  |
+| Files    | Private Vercel Blob store (PDFs are never publicly reachable)                                  | Free  |
+| Email    | Resend, sending from `notifications@sign.shermanoaksmedical.com`                               | Free  |
+| DNS      | Cloudflare (`sign.shermanoaksmedical.com`)                                                     | —     |
 
 The free plans carry about 250 documents a month, well above our roughly 100. They never bill for going over; they pause until the month resets. Resend's free plan also has a limit of **100 emails a day**, and a two-signer document uses about five. Vercel limits its Hobby plan to non-commercial use, so the long-term plan for a business is **Vercel Pro at $20 a month**.
 
-The only files this repository adds to SignuDoc live in `.github/`: this README, the logos in `.github/assets/` and the release notes in `.github/releases/`. Everything else is SignuDoc as released.
+Besides `.github/` (this README, the logos in `.github/assets/` and the release notes in `.github/releases/`), this repository adds one feature to SignuDoc:
+
+- **Signing links by text message** through Textbelt. New files: `src/lib/sms.ts` (with `sms.test.ts` and `sms.dbtest.ts`) and `db/migrations/20261211120000_signer_phones.sql` (a `signer_phones` table). One-line calls to `textSigningLink(...)` after each invitation and reminder email in `src/lib/envelopes.ts`, `src/lib/signing.ts` and `src/lib/reminders.ts`; the optional `phone` in `src/lib/schemas/signer.ts`; the mobile field in `src/components/envelopes/signers-shell.tsx`; and numbers in the signer data export (`src/lib/signer-data.ts`). Offered to SignuDoc as a pull request; drop this change once they ship it.
 
 We contributed one fix back to SignuDoc: filled-in PDF forms now keep their values when sealed ([NYLLON-SOFTWARE/SignuDoc v0.9.7](https://github.com/NYLLON-SOFTWARE/SignuDoc/releases/tag/v0.9.7)).
 
@@ -102,7 +106,7 @@ We contributed one fix back to SignuDoc: filled-in PDF forms now keep their valu
 
 The **Update SignuDoc** workflow (GitHub Actions) runs every Monday. When SignuDoc publishes a new release, it merges it on a branch and opens a pull request. To take the update, open the pull request, check the Vercel **Preview** link, then **Merge pull request**. Vercel deploys it and applies any database changes. To check right away, go to **Actions**, then **Update SignuDoc**, then **Run workflow**.
 
-Because this repository keeps SignuDoc's full history and changes nothing outside `.github/`, updates merge cleanly.
+Because this repository keeps SignuDoc's full history and changes little outside `.github/`, updates normally merge cleanly. If an update reports a clash in one of the texting files above, keep SignuDoc's version of the file and re-add our lines: the `phone` field, and the `textSigningLink(...)` call after the email it follows.
 
 <details>
 <summary>GitHub settings the workflow needs (already set)</summary>
