@@ -151,8 +151,14 @@ export async function sendSms(
       return true;
     }
 
+    // Textbelt's error can quote the key (in a link to its whitelist page),
+    // and logs are read by more people than the key should be.
+    const reason = (payload?.error ?? `HTTP ${String(response.status)}`)
+      .split(key)
+      .join("[key]");
+
     console.warn(
-      `[sms] Textbelt refused a text to ${maskPhone(phone)}: ${payload?.error ?? `HTTP ${String(response.status)}`}`,
+      `[sms] Textbelt refused a text to ${maskPhone(phone)}: ${reason}`,
     );
   } catch (error) {
     console.warn(
