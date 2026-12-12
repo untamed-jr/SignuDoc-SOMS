@@ -1,5 +1,8 @@
 import type { DbExecutor } from "./db/connection.ts";
+import { maskPhone } from "./phone.ts";
 import { recordTextDelivery } from "./services/audit.ts";
+
+export { maskPhone, normalizePhone } from "./phone.ts";
 
 // Signing links by text message, as well as by email, through Textbelt
 // (https://textbelt.com). Off until TEXTBELT_API_KEY is set: without it no
@@ -8,32 +11,6 @@ import { recordTextDelivery } from "./services/audit.ts";
 // email still carries the invitation.
 
 const TEXTBELT_URL = "https://textbelt.com/text";
-
-/** A phone number as E.164 (+15551234567), or null if it is not one. */
-export function normalizePhone(input: string): string | null {
-  const trimmed = input.trim();
-  const digits = trimmed.replace(/\D/g, "");
-
-  if (trimmed.startsWith("+")) {
-    return digits.length >= 8 && digits.length <= 15 ? `+${digits}` : null;
-  }
-
-  // Without a country code, a US or Canadian number.
-  if (digits.length === 10) {
-    return `+1${digits}`;
-  }
-
-  if (digits.length === 11 && digits.startsWith("1")) {
-    return `+${digits}`;
-  }
-
-  return null;
-}
-
-/** The last 4 digits, for logs and the audit trail. */
-export function maskPhone(phone: string): string {
-  return `•••${phone.slice(-4)}`;
-}
 
 export function isSmsConfigured(env: NodeJS.ProcessEnv = process.env): boolean {
   return Boolean(env.TEXTBELT_API_KEY?.trim());
