@@ -393,3 +393,45 @@ export async function recordEmailSent(
     );
   }
 }
+
+/**
+ * Notes that Textbelt accepted, or refused, a text about this envelope. Like
+ * the email record, "accepted" means the provider took it, not that the phone
+ * received it. The number is kept under `recipient`, so recipient
+ * certificates drop it exactly as they drop an email address.
+ */
+export async function recordTextDelivery(
+  input: {
+    envelopeId: string;
+    error?: string | null;
+    messageId?: string | null;
+    recipient: string;
+    signerId: string;
+    template: string;
+  },
+  database: DbExecutor = getDb(),
+): Promise<void> {
+  try {
+    await recordAuditEvent(
+      {
+        actorType: "system",
+        envelopeId: input.envelopeId,
+        event: input.error ? "text_failed" : "text_sent",
+        metadata: {
+          ...(input.error ? { error: input.error.slice(0, 300) } : {}),
+          messageId: input.messageId ?? null,
+          recipient: input.recipient,
+          signerId: input.signerId,
+          template: input.template,
+        },
+      },
+      database,
+    );
+  } catch (error) {
+    // The text went out; failing to note it must not undo anything.
+    console.error(
+      `Failed to record text delivery for envelope ${input.envelopeId}:`,
+      error,
+    );
+  }
+}

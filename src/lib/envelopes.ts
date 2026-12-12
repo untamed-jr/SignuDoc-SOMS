@@ -640,6 +640,8 @@ const TIMELINE_TONE_MAP: Record<
   reauthentication_failed: "danger",
   reminded_auto: "neutral",
   signer_corrected: "neutral",
+  text_failed: "danger",
+  text_sent: "neutral",
   reminded_manual: "neutral",
   sent: "neutral",
   signed: "success",
@@ -1930,6 +1932,14 @@ export function buildTimelineDescription(event: AuditEventRecord): string {
       return typeof event.metadata?.recipient === "string"
         ? `Email accepted for delivery to ${event.metadata.recipient}`
         : "Email accepted for delivery";
+    case "text_sent":
+      return typeof event.metadata?.recipient === "string"
+        ? `Text message accepted for delivery to ${event.metadata.recipient}`
+        : "Text message accepted for delivery";
+    case "text_failed":
+      return typeof event.metadata?.recipient === "string"
+        ? `Text message to ${event.metadata.recipient} was not accepted`
+        : "Text message was not accepted";
     case "completed":
       return "Final signed PDF and certificate generated";
     case "voided":
@@ -3521,6 +3531,7 @@ export async function sendDraftEnvelope(
     );
     await textSigningLink(
       {
+        envelopeId,
         envelopeTitle: envelope.title,
         kind: "invitation",
         productName: branding.productName,
@@ -4024,6 +4035,7 @@ export async function correctSentEnvelopeSigner(
       );
       await textSigningLink(
         {
+          envelopeId,
           envelopeTitle: envelope.title,
           kind: "invitation",
           productName: branding.productName,
