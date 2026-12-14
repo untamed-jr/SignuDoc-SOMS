@@ -14,7 +14,7 @@ import {
   optionalTrimmedString,
   unixTimestampSchema,
 } from "./common.ts";
-import { normalizePhone } from "../sms.ts";
+import { normalizePhone } from "../phone.ts";
 
 export const signerStatusSchema = z.enum(signerStatuses);
 export const recipientRoleSchema = z.enum(recipientRoles);
