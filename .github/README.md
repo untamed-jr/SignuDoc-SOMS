@@ -27,8 +27,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/untamed-jr/SignuDoc-SOMS/releases/tag/v1.1"><img alt="Release v1.1" src="https://img.shields.io/badge/release-v1.1-0a7bbb.svg"></a>
-  <a href="https://github.com/NYLLON-SOFTWARE/SignuDoc/releases/tag/v0.9.7"><img alt="SignuDoc v0.9.7" src="https://img.shields.io/badge/SignuDoc-v0.9.7-5b4ee6"></a>
+  <a href="https://github.com/untamed-jr/SignuDoc-SOMS/releases/tag/v1.2"><img alt="Release v1.2" src="https://img.shields.io/badge/release-v1.2-0a7bbb.svg"></a>
+  <a href="https://github.com/NYLLON-SOFTWARE/SignuDoc/releases/tag/v0.10.0"><img alt="SignuDoc v0.10.0" src="https://img.shields.io/badge/SignuDoc-v0.10.0-5b4ee6"></a>
   <a href="https://github.com/untamed-jr/SignuDoc-SOMS/actions/workflows/update-signudoc.yml"><img alt="Update SignuDoc" src="https://github.com/untamed-jr/SignuDoc-SOMS/actions/workflows/update-signudoc.yml/badge.svg"></a>
   <a href="https://sign.shermanoaksmedical.com"><img alt="Site status" src="https://img.shields.io/website?url=https%3A%2F%2Fsign.shermanoaksmedical.com%2Flogin&label=site"></a>
   <a href="https://vercel.com"><img alt="Hosted on Vercel" src="https://img.shields.io/badge/hosted%20on-Vercel-000000?logo=vercel"></a>
@@ -80,21 +80,21 @@ Sherman Oaks Medical Supplies sells to private, cash-pay customers (card, check 
 6. When everyone has signed, each person gets the sealed PDF and audit certificate by email. On the envelope page, **View signed PDF** opens it in the browser, and **Download signed PDF** saves it. **View document**, **View signed PDF** and clicking the document's thumbnail open it in a new window; each person can switch to a new tab under **Settings**, **Opening documents** (saved per browser).
 7. To correct a document already sent: **Void envelope**, then **Copy to new draft** (same PDF, signers, fields and mobile numbers), make the changes, and send again. Anyone who already signed signs the corrected version.
 
-For documents you send every week, open a finished envelope and choose **Save as template**.
+For documents you send every week, open a finished envelope and choose **Save as template**, or go to **Templates**, **New template** to set one up straight from a PDF. **Share with my teams** lets your teammates use it.
 
 **Texting the signing link.** On **Add signers**, fill in **Mobile for text (optional)** and the customer gets the signing link by text as well as by email, with reminders the same way. Every signer still needs an email address. Texts go through [Textbelt](https://textbelt.com) and only once the `TEXTBELT_API_KEY` setting exists in Vercel; each text uses one Textbelt credit, automatic reminders included. Every text is written to the envelope's audit trail like the email is (**text_sent** when Textbelt accepted it, **text_failed** when it refused), with the number, Textbelt's id and the time, and it appears on the sender's audit certificate and CSV. Recipients' certificates leave the number out, as they do email addresses.
 
 ## How it's built
 
-| Part     | Service                                                                                        | Plan  |
-| -------- | ---------------------------------------------------------------------------------------------- | ----- |
-| App      | [SignuDoc](https://github.com/NYLLON-SOFTWARE/SignuDoc) v0.9.7 (Next.js), plus texting (below) | MIT   |
-| Hosting  | Vercel project `signudoc-soms`, deploying `main` to production                                 | Hobby |
-| Database | Neon Postgres                                                                                  | Free  |
-| Files    | Private Vercel Blob store (PDFs are never publicly reachable)                                  | Free  |
-| Email    | Resend, sending from `notifications@sign.shermanoaksmedical.com`                               | Free  |
-| Texts    | Textbelt (`TEXTBELT_API_KEY`), off without the key                                             | Paid  |
-| DNS      | Cloudflare (`sign.shermanoaksmedical.com`)                                                     | —     |
+| Part     | Service                                                                                         | Plan  |
+| -------- | ----------------------------------------------------------------------------------------------- | ----- |
+| App      | [SignuDoc](https://github.com/NYLLON-SOFTWARE/SignuDoc) v0.10.0 (Next.js), plus texting (below) | MIT   |
+| Hosting  | Vercel project `signudoc-soms`, deploying `main` to production                                  | Hobby |
+| Database | Neon Postgres                                                                                   | Free  |
+| Files    | Private Vercel Blob store (PDFs are never publicly reachable)                                   | Free  |
+| Email    | Resend, sending from `notifications@sign.shermanoaksmedical.com`                                | Free  |
+| Texts    | Textbelt (`TEXTBELT_API_KEY`), off without the key                                              | Paid  |
+| DNS      | Cloudflare (`sign.shermanoaksmedical.com`)                                                      | —     |
 
 The free plans carry about 250 documents a month, well above our roughly 100. They never bill for going over; they pause until the month resets. Resend's free plan also has a limit of **100 emails a day**, and a two-signer document uses about five. Vercel limits its Hobby plan to non-commercial use, so the long-term plan for a business is **Vercel Pro at $20 a month**.
 
@@ -124,9 +124,9 @@ In **Settings**, then **Actions**, then **General**: **Allow all actions and reu
 
 | Field       | Format                                                                                                 | Example                    |
 | ----------- | ------------------------------------------------------------------------------------------------------ | -------------------------- |
-| Tag         | `v<our version>`, created on `main`                                                                    | `v1.1`                     |
-| Title       | `v<our version> (SignuDoc v<their version>)`                                                           | `v1.1 (SignuDoc v0.9.7)`   |
-| Description | first line in bold, `**SOMS e-signatures v<our version> (SignuDoc v<their version>)**`, then the notes | `.github/releases/v1.1.md` |
+| Tag         | `v<our version>`, created on `main`                                                                    | `v1.2`                     |
+| Title       | `v<our version> (SignuDoc v<their version>)`                                                           | `v1.2 (SignuDoc v0.10.0)`  |
+| Description | first line in bold, `**SOMS e-signatures v<our version> (SignuDoc v<their version>)**`, then the notes | `.github/releases/v1.2.md` |
 
 Our version numbers drop a third digit that is 0: `v1.0`, `v1.1`, `v2.0`, but `v1.1.1` and `v1.4.555`. Our version moves at the same level as SignuDoc's: a SignuDoc patch (`0.9.4` → `0.9.5`) bumps our last number (`v1.0` → `v1.0.1`), a SignuDoc minor release (`0.9.x` → `0.10.0`) bumps our middle number (`v1.0.1` → `v1.1`), and a SignuDoc major release bumps our first number. A fix of our own, with SignuDoc unchanged, also bumps the last number (`v1.0.1` → `v1.0.2`). SignuDoc's own versions keep their three-digit format and appear only in the brackets. Release notes are kept in `.github/releases/v<our version>.md`.
 
