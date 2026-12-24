@@ -6,16 +6,16 @@ Read this first, then `.github/README.md`. It holds everything needed to keep ru
 
 Sherman Oaks Medical Supplies' e-signature site, replacing DocuSign: [SignuDoc](https://github.com/NYLLON-SOFTWARE/SignuDoc) (MIT, © Nyllon Software) on Vercel.
 
-| What                             | Value                                                                                                                                         |
-| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Live site                        | https://sign.shermanoaksmedical.com (old `signudoc-soms.vercel.app` redirects there)                                                          |
-| This repo                        | `untamed-jr/SignuDoc-SOMS`, public, deploys `main` to production                                                                              |
-| SignuDoc fork (for upstream PRs) | `untamed-jr/SignuDoc`                                                                                                                         |
-| Vercel team                      | Untamed Jr (`untamedjr`), `team_YIRsBXxoLafuBgzmm19R1VpE` (Hobby plan); moved there on 2026-12-24                                             |
-| Vercel project                   | `signudoc-soms`, `prj_B5ei1EiI41KKWrl7UPd1Wmaefqjg`                                                                                           |
-| Database / files / email         | Neon (free, pdx1, production only) / private Blob `signudoc-soms-files` / Resend (free, a separate account at resend.com, not through Vercel) |
-| DNS                              | Cloudflare; `sign` CNAME to Vercel, **DNS only (grey cloud)**; Resend records under `send.sign` and `resend._domainkey.sign` (verified)       |
-| Current version                  | **v1.0.4 (SignuDoc v0.9.7)**                                                                                                                  |
+| What                             | Value                                                                                                                                   |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Live site                        | https://sign.shermanoaksmedical.com (old `signudoc-soms.vercel.app` redirects there)                                                    |
+| This repo                        | `untamed-jr/SignuDoc-SOMS`, public, deploys `main` to production                                                                        |
+| SignuDoc fork (for upstream PRs) | `untamed-jr/SignuDoc`                                                                                                                   |
+| Vercel team                      | Untamed Jr (`untamedjr`), `team_YIRsBXxoLafuBgzmm19R1VpE` (Hobby plan); moved there on 2026-12-24                                       |
+| Vercel project                   | `signudoc-soms`, `prj_B5ei1EiI41KKWrl7UPd1Wmaefqjg`                                                                                     |
+| Database / files / email         | Neon (free, pdx1, production only) / private Blob `signudoc-soms-files` / Resend (free)                                                 |
+| DNS                              | Cloudflare; `sign` CNAME to Vercel, **DNS only (grey cloud)**; Resend records under `send.sign` and `resend._domainkey.sign` (verified) |
+| Current version                  | **v1.0.4 (SignuDoc v0.9.7)**                                                                                                            |
 
 ## Rules the owner set
 
