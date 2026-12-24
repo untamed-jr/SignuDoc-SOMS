@@ -1,0 +1,46 @@
+# Ours, not SignuDoc's. Takes the pull request "Update SignuDoc" opens, tests
+# it, merges it (which deploys it) and publishes our release. When anything
+# goes wrong it stops and opens an issue. See .github/scripts/auto-release.sh.
+name: SOMS auto release
+
+on:
+  workflow_run:
+    workflows: [Update SignuDoc]
+    types: [completed]
+  # A SignuDoc update merged by hand gets its release too.
+  push:
+    branches: [main]
+    paths: [package.json]
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: write
+  issues: write
+  pull-requests: write
+  statuses: read
+
+concurrency:
+  group: soms-auto-release
+
+jobs:
+  release:
+    name: Test, merge and release
+    if: github.repository == 'untamed-jr/SignuDoc-SOMS'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      UPDATE_RESULT: ${{ github.event.workflow_run.conclusion }}
+      UPDATE_URL: ${{ github.event.workflow_run.html_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - if: github.event_name != 'push'
+        run: .github/scripts/auto-release.sh merge
+      - run: .github/scripts/auto-release.sh release
+      - if: failure()
+        run: .github/scripts/auto-release.sh report

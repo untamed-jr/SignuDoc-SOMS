@@ -2,6 +2,8 @@ name: CI
 
 on:
   pull_request:
+  # So soms-auto-release.yml can test an update pull request.
+  workflow_dispatch:
   push:
     branches: [main]
 
