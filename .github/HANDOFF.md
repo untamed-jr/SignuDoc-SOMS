@@ -15,7 +15,7 @@ Sherman Oaks Medical Supplies' e-signature site, replacing DocuSign: [SignuDoc](
 | Vercel project                   | `signudoc-soms`, `prj_B5ei1EiI41KKWrl7UPd1Wmaefqjg`                                                                                     |
 | Database / files / email         | Neon (free, pdx1, production only) / private Blob `signudoc-soms-files` / Resend (free)                                                 |
 | DNS                              | Cloudflare; `sign` CNAME to Vercel, **DNS only (grey cloud)**; Resend records under `send.sign` and `resend._domainkey.sign` (verified) |
-| Current version                  | **v1.0.4 (SignuDoc v0.9.7)**                                                                                                            |
+| Current version                  | **v1.2 (SignuDoc v0.10.0)**                                                                                                             |
 
 ## Rules the owner set
 
