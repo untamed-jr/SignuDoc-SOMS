@@ -27,8 +27,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/untamed-jr/SignuDoc-SOMS/releases/tag/v1.2"><img alt="Release v1.2" src="https://img.shields.io/badge/release-v1.2-0a7bbb.svg"></a>
-  <a href="https://github.com/NYLLON-SOFTWARE/SignuDoc/releases/tag/v0.10.0"><img alt="SignuDoc v0.10.0" src="https://img.shields.io/badge/SignuDoc-v0.10.0-5b4ee6"></a>
+  <a href="https://github.com/untamed-jr/SignuDoc-SOMS/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/untamed-jr/SignuDoc-SOMS?label=release&color=0a7bbb"></a>
+  <a href="https://github.com/NYLLON-SOFTWARE/SignuDoc/releases"><img alt="SignuDoc version" src="https://img.shields.io/github/package-json/v/untamed-jr/SignuDoc-SOMS?label=SignuDoc&color=5b4ee6"></a>
   <a href="https://github.com/untamed-jr/SignuDoc-SOMS/actions/workflows/update-signudoc.yml"><img alt="Update SignuDoc" src="https://github.com/untamed-jr/SignuDoc-SOMS/actions/workflows/update-signudoc.yml/badge.svg"></a>
   <a href="https://sign.shermanoaksmedical.com"><img alt="Site status" src="https://img.shields.io/website?url=https%3A%2F%2Fsign.shermanoaksmedical.com%2Flogin&label=site"></a>
   <a href="https://vercel.com"><img alt="Hosted on Vercel" src="https://img.shields.io/badge/hosted%20on-Vercel-000000?logo=vercel"></a>
@@ -86,15 +86,15 @@ For documents you send every week, open a finished envelope and choose **Save as
 
 ## How it's built
 
-| Part     | Service                                                                                         | Plan  |
-| -------- | ----------------------------------------------------------------------------------------------- | ----- |
-| App      | [SignuDoc](https://github.com/NYLLON-SOFTWARE/SignuDoc) v0.10.0 (Next.js), plus texting (below) | MIT   |
-| Hosting  | Vercel project `signudoc-soms`, deploying `main` to production                                  | Hobby |
-| Database | Neon Postgres                                                                                   | Free  |
-| Files    | Private Vercel Blob store (PDFs are never publicly reachable)                                   | Free  |
-| Email    | Resend, sending from `notifications@sign.shermanoaksmedical.com`                                | Free  |
-| Texts    | Textbelt (`TEXTBELT_API_KEY`), off without the key                                              | Paid  |
-| DNS      | Cloudflare (`sign.shermanoaksmedical.com`)                                                      | —     |
+| Part     | Service                                                                                                             | Plan  |
+| -------- | ------------------------------------------------------------------------------------------------------------------- | ----- |
+| App      | [SignuDoc](https://github.com/NYLLON-SOFTWARE/SignuDoc) (Next.js; version in the badge above), plus texting (below) | MIT   |
+| Hosting  | Vercel project `signudoc-soms`, deploying `main` to production                                                      | Hobby |
+| Database | Neon Postgres                                                                                                       | Free  |
+| Files    | Private Vercel Blob store (PDFs are never publicly reachable)                                                       | Free  |
+| Email    | Resend, sending from `notifications@sign.shermanoaksmedical.com`                                                    | Free  |
+| Texts    | Textbelt (`TEXTBELT_API_KEY`), off without the key                                                                  | Paid  |
+| DNS      | Cloudflare (`sign.shermanoaksmedical.com`)                                                                          | —     |
 
 The free plans carry about 250 documents a month, well above our roughly 100. They never bill for going over; they pause until the month resets. Resend's free plan also has a limit of **100 emails a day**, and a two-signer document uses about five. Vercel limits its Hobby plan to non-commercial use, so the long-term plan for a business is **Vercel Pro at $20 a month**.
 
@@ -109,7 +109,16 @@ We contributed one fix back to SignuDoc: filled-in PDF forms now keep their valu
 
 ## Keeping it up to date
 
-The **Update SignuDoc** workflow (GitHub Actions) runs every Monday. When SignuDoc publishes a new release, it merges it on a branch and opens a pull request. To take the update, open the pull request, check the Vercel **Preview** link, then **Merge pull request**. Vercel deploys it and applies any database changes. To check right away, go to **Actions**, then **Update SignuDoc**, then **Run workflow**.
+Updates need no action. Every Monday:
+
+1. **Update SignuDoc** looks for a new SignuDoc release, merges it with our changes on a branch and opens a pull request.
+2. **SOMS auto release** runs every test on that pull request and waits for Vercel's preview build.
+3. If everything passes, it merges the pull request. Vercel deploys it and applies any database changes, which stay even if the site is rolled back.
+4. Once the site is live, it publishes our release, numbered as below, with SignuDoc's changes as the notes.
+
+If the update clashes with our changes, a test fails or Vercel cannot build it, it stops and opens an issue called **SignuDoc update needs attention**, which GitHub emails to the owner. To check for an update right away, go to **Actions**, then **Update SignuDoc**, then **Run workflow**. To pause automatic updates, go to **Actions**, then **SOMS auto release**, then **⋯**, then **Disable workflow**: update pull requests then wait to be merged by hand. Leave the `SIGNUDOC_AUTO_MERGE` variable unset, because it skips the tests.
+
+Files: `.github/workflows/soms-auto-release.yml`, `.github/scripts/auto-release.sh` (tested by `auto-release.test.sh` beside it), and `workflow_dispatch` added to `.github/workflows/ci.yml` so the tests can be started. The update workflow cannot change files in `.github/workflows`, so an update never overwrites these.
 
 Because this repository keeps SignuDoc's full history and changes little outside `.github/`, updates normally merge cleanly. If an update reports a clash in one of the texting files above, keep SignuDoc's version of the file and re-add our lines: the `phone` field, and the `textSigningLink(...)` call after the email it follows.
 
@@ -128,16 +137,9 @@ In **Settings**, then **Actions**, then **General**: **Allow all actions and reu
 | Title       | `v<our version> (SignuDoc v<their version>)`                                                           | `v1.2 (SignuDoc v0.10.0)`  |
 | Description | first line in bold, `**SOMS e-signatures v<our version> (SignuDoc v<their version>)**`, then the notes | `.github/releases/v1.2.md` |
 
-Our version numbers drop a third digit that is 0: `v1.0`, `v1.1`, `v2.0`, but `v1.1.1` and `v1.4.555`. Our version moves at the same level as SignuDoc's: a SignuDoc patch (`0.9.4` → `0.9.5`) bumps our last number (`v1.0` → `v1.0.1`), a SignuDoc minor release (`0.9.x` → `0.10.0`) bumps our middle number (`v1.0.1` → `v1.1`), and a SignuDoc major release bumps our first number. A fix of our own, with SignuDoc unchanged, also bumps the last number (`v1.0.1` → `v1.0.2`). SignuDoc's own versions keep their three-digit format and appear only in the brackets. Release notes are kept in `.github/releases/v<our version>.md`.
+Our version numbers drop a third digit that is 0: `v1.0`, `v1.1`, `v2.0`, but `v1.1.1` and `v1.4.555`. Our version moves at the same level as SignuDoc's: a SignuDoc patch (`0.9.4` → `0.9.5`) bumps our last number (`v1.0` → `v1.0.1`), a SignuDoc minor release (`0.9.x` → `0.10.0`) bumps our middle number (`v1.0.1` → `v1.1`), and a SignuDoc major release bumps our first number. A fix of our own, with SignuDoc unchanged, also bumps the last number (`v1.0.1` → `v1.0.2`). SignuDoc's own versions keep their three-digit format and appear only in the brackets. Release notes up to v1.2 are also kept in `.github/releases/`.
 
-**When you publish a release**, update all of these together:
-
-1. Write the notes as raw Markdown (bold with `**`, lists with `-`) in `.github/releases/v<our version>.md`, so they can be pasted into GitHub as is.
-2. Bump the **release badge** at the top of this README to the new version and link it to the new tag.
-3. If SignuDoc's version changed: bump the **SignuDoc badge** and the version in the **How it's built** table.
-4. Point the **examples in the table above** at the new release.
-5. If the release adds or changes a feature, describe it in this README too: how staff use it (**Using the site**), what it runs on (**How it's built**) and which files it changes.
-6. Commit to `main`, then on GitHub create the tag on `main` with the title format above and paste the notes file.
+Releases for SignuDoc updates are published automatically. **When you publish one for a change of our own**, use the formats above (the title must name the SignuDoc version, because the next automatic release reads it), create the tag on `main`, and describe the feature in this README: how staff use it (**Using the site**), what it runs on (**How it's built**) and which files it changes. The badges at the top update themselves.
 
 ## Help
 
