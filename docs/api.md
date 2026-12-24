@@ -167,6 +167,14 @@ Things to know:
   down. Types: `signature`, `initials`, `date`, `name` (filled in with the
   signer's name when they sign), `text`, `checkbox`, `number`, `dropdown`
   (with `options`), `radio` (buttons with one `groupId` are one question).
+  Checkboxes may share a `groupId` too: the boxes of a group are one question,
+  and each of them carries the group's `selectionRule` (`at_least`,
+  `at_most`, `exactly` or `all`) and, except for `all`, a `selectionCount`
+  from 1 to 20. With `"selectionRule": "at_least", "selectionCount": 1` the
+  signer ticks at least one box; with `at_most` and `5`, no more than five;
+  with `all`, every box. A grouped checkbox's `required` follows its rule
+  (only an `at_most` group is optional), and a group needs at least two boxes
+  and a rule it can meet before the envelope is sent.
   `required` defaults to `true`. `signature`, `initials`, `date` and `name`
   fields are always required (`"required": false` is refused with 400); only
   `text`, `checkbox`, `number`, `dropdown` and `radio` fields may be set to
@@ -303,7 +311,7 @@ To know when something happens without asking again and again, use
 | `GET /api/v1/envelopes/{id}/files/signed`                   | read   | The signed PDF.                                                                                                                                                                                         |
 | `GET /api/v1/envelopes/{id}/files/certificate`              | read   | The certificate of completion.                                                                                                                                                                          |
 | `POST /api/v1/uploads`                                      | write  | An upload URL for a PDF over 4 MB.                                                                                                                                                                      |
-| `GET /api/v1/templates`                                     | read   | Saved templates, with their roles in signing order.                                                                                                                                                     |
+| `GET /api/v1/templates`                                     | read   | Saved templates, and those shared by people on the key owner's teams, with their roles in signing order, `shared`, and `owner` (`email`, or null for the key owner's own).                              |
 | `POST /api/v1/templates/{id}/envelopes`                     | write  | An envelope from a template: `title`, `signers` (`name`, `email`, and `signatureMeaning` on Part 11 installs, one per role in order), and optionally `metadata` and `send`. Takes an `Idempotency-Key`. |
 | `GET /api/v1/webhook-deliveries`                            | read   | Webhook deliveries, newest first, with the payload each carried: `?since=` (ISO time), `?type=`, `?status=`, `?limit=`, `?cursor=`. See [Webhooks](#webhooks).                                          |
 | `GET /api/v1/openapi.json`                                  | none   | The OpenAPI 3.1 description of all of this, for code generators and API tools.                                                                                                                          |

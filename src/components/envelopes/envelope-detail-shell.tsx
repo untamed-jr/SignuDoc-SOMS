@@ -58,6 +58,8 @@ export type EnvelopeDeletionNotice = {
 };
 
 type EnvelopeDetailShellProps = {
+  /** Whether a template saved from this envelope can be shared with teams. */
+  canShareTemplates?: boolean;
   /** An administrator may delete a finished envelope. */
   canDeleteFinished?: boolean;
   envelopeId: string;
@@ -164,6 +166,7 @@ const timelineToneClasses: Record<TimelineTone, string> = {
 
 export function EnvelopeDetailShell({
   canDeleteFinished = false,
+  canShareTemplates = false,
   envelopeId,
   initialState,
   ownerLabel,
@@ -1165,6 +1168,7 @@ export function EnvelopeDetailShell({
 
       {activeModal === "save-template" ? (
         <SaveTemplateDialog
+          canShare={canShareTemplates}
           envelopeId={envelopeId}
           initialName={activeRecord.title}
           onCancel={() => setActiveModal(null)}
