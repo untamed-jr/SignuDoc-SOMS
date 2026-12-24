@@ -11,9 +11,9 @@ Sherman Oaks Medical Supplies' e-signature site, replacing DocuSign: [SignuDoc](
 | Live site                        | https://sign.shermanoaksmedical.com (old `signudoc-soms.vercel.app` redirects there)                                                    |
 | This repo                        | `untamed-jr/SignuDoc-SOMS`, public, deploys `main` to production                                                                        |
 | SignuDoc fork (for upstream PRs) | `untamed-jr/SignuDoc`                                                                                                                   |
-| Vercel team                      | Sherman Oaks Medical Supplies, `team_fY8isJWbf3NJFJDbla6Bg4Mt` (Hobby plan)                                                             |
+| Vercel team                      | Untamed Jr (`untamedjr`), `team_YIRsBXxoLafuBgzmm19R1VpE` (Hobby plan); moved there on 2026-12-24                                       |
 | Vercel project                   | `signudoc-soms`, `prj_B5ei1EiI41KKWrl7UPd1Wmaefqjg`                                                                                     |
-| Database / files / email         | Neon (free, iad1, production only) / private Blob `signudoc-soms-files` / Resend (free)                                                 |
+| Database / files / email         | Neon (free, pdx1, production only) / private Blob `signudoc-soms-files` / Resend (free)                                                 |
 | DNS                              | Cloudflare; `sign` CNAME to Vercel, **DNS only (grey cloud)**; Resend records under `send.sign` and `resend._domainkey.sign` (verified) |
 | Current version                  | **v1.0.4 (SignuDoc v0.9.7)**                                                                                                            |
 
